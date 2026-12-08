@@ -13,7 +13,7 @@ export const site = {
   updated: "2026-11-21", // sitemap lastModified: the day this edition went live. Bump it when pages change.
   title: "AWSAVYA — mobile apps, websites, custom software and applied AI",
   // The definitional sentence: kept under 160 characters so search results show it whole.
-  description: "AWSAVYA is Vivek and Yash's two-person studio. We design and build mobile apps, websites, custom software, and applied AI and automation.",
+  description: "AWSAVYA is Vivek and Yash’s two-person studio. We design and build mobile apps, websites, custom software, and applied AI and automation.",
   alternateName: ["awsavya.in"], // Google's site-name docs: the lowercase domain as the last alternate
   // Official profiles only, each one linking back to the site. Add LinkedIn and others when they exist.
   sameAs: ["https://github.com/Awsavya"],
@@ -44,19 +44,19 @@ export const projects: readonly Project[] = [
   {
     slug: "tripsplit", name: "TripSplit", label: "Built project", platform: "Android · offline-first", frame: "android",
     lineupGround: "ink", endWord: "Settled",
-    oneLine: "An Android app that splits a group's expenses, keeps working offline, and reduces what the group owes to fewer transfers.",
+    oneLine: "An Android app that splits a group’s expenses, keeps working offline, and reduces what the group owes to fewer transfers.",
     caption: "Android, offline-first group expenses. Built project.",
     question: "Who owes whom?",
     tangle: "On a trip, one person pays for fuel and another for dinner, and the totals end up in a chat thread. Group expense apps often want everyone signed up first, and a network. TripSplit lets people join from a link without a mandatory account, and keeps working offline.",
     states: [
       { key: "expenses", label: "Expenses", line: "Each expense is saved on the phone first, so adding one works offline." },
       { key: "balances", label: "Balances", line: "TripSplit works out what each person is owed or owes." },
-      { key: "transfers", label: "Transfers", line: "It reduces the group's debts to fewer transfers, and syncs the group when the phone is back online." },
+      { key: "transfers", label: "Transfers", line: "It reduces the group’s debts to fewer transfers, and syncs the group when the phone is back online." },
     ],
     stack: [
       { name: "Kotlin", usedFor: "The app itself." },
       { name: "Jetpack Compose", usedFor: "The interface." },
-      { name: "Room (SQLite)", usedFor: "Keeps the group's data on the phone, so it works offline." },
+      { name: "Room (SQLite)", usedFor: "Keeps the group’s data on the phone, so it works offline." },
       { name: "Firebase Firestore", usedFor: "Syncs the group between phones." },
       { name: "Coroutines", usedFor: "Background work, off the main thread." },
     ],
@@ -65,12 +65,12 @@ export const projects: readonly Project[] = [
   {
     slug: "build2buzz", name: "Build2Buzz", label: "Built project", platform: "AI pipeline · Python", frame: "browser",
     lineupGround: "paper", endWord: "Grounded",
-    oneLine: "An AI pipeline that drafts release posts from facts in a project's repository and what it observes in the live demo, for a person to review.",
+    oneLine: "An AI pipeline that drafts release posts from facts in a project’s repository and what it observes in the live demo, for a person to review.",
     caption: "An AI pipeline that drafts release posts from repo facts and the live demo. Built project.",
     question: "Which sentences are true?",
-    tangle: "AI writing tools can describe features that don't exist, because nothing ties a sentence to the code. Build2Buzz keeps three things apart: what the repository documents, what the live demo shows, and what the AI writes. A person reviews the draft with the evidence beside it.",
+    tangle: "AI writing tools can describe features that don’t exist, because nothing ties a sentence to the code. Build2Buzz keeps three things apart: what the repository documents, what the live demo shows, and what the AI writes. A person reviews the draft with the evidence beside it.",
     states: [
-      { key: "facts", label: "Repo facts", line: "Facts are read from the repository's documentation." },
+      { key: "facts", label: "Repo facts", line: "Facts are read from the repository’s documentation." },
       { key: "observed", label: "Demo seen", line: "A headless browser opens the live demo and records what it actually sees." },
       { key: "draft", label: "Draft", line: "The draft is written from those two lists, and each sentence points to its evidence." },
       { key: "review", label: "Review", line: "A person reviews the draft, with a character limit and the evidence beside each sentence." },
@@ -80,7 +80,7 @@ export const projects: readonly Project[] = [
       { name: "Playwright (Chromium)", usedFor: "Opens the live demo and records what it sees." },
       { name: "LLM APIs (Anthropic, OpenAI)", usedFor: "Write the draft from the collected evidence." },
       { name: "PySide (Qt)", usedFor: "The review screen." },
-      { name: "LinkedIn REST API", usedFor: "Publishes a post once it's approved." },
+      { name: "LinkedIn REST API", usedFor: "Publishes a post once it’s approved." },
     ],
     services: ["applied-ai-and-automation"],
   },
@@ -100,7 +100,7 @@ export const projects: readonly Project[] = [
     stack: [
       { name: "Kotlin", usedFor: "The app itself." },
       { name: "Android SDK, Material Design", usedFor: "A high-contrast interface with large touch targets." },
-      { name: "Room (local storage)", usedFor: "Keeps the floor's data on the phone." },
+      { name: "Room (local storage)", usedFor: "Keeps the floor’s data on the phone." },
       { name: "REST backend", usedFor: "The server the app talks to." },
     ],
     services: ["mobile-apps", "custom-software"],
@@ -111,7 +111,7 @@ export const projects: readonly Project[] = [
     oneLine: "A local commerce platform where customers, stores, riders and admins each see the same order from their side.",
     caption: "Local commerce for customers, stores and delivery riders. Built project.",
     question: "Where is my order?",
-    tangle: "A local order passes through a customer, a store and a rider, with an admin keeping the platform running. If each works from a different channel, nobody is sure what state the order is in. QuicklyCart keeps one order and moves it one step at a time, and a repeated step doesn't move it twice.",
+    tangle: "A local order passes through a customer, a store and a rider, with an admin keeping the platform running. If each works from a different channel, nobody is sure what state the order is in. QuicklyCart keeps one order and moves it one step at a time, and a repeated step doesn’t move it twice.",
     states: [
       { key: "placed", label: "Placed", line: "The customer places the order." },
       { key: "store", label: "At store", line: "The store confirms it and packs it." },
@@ -158,7 +158,7 @@ export const services: readonly Service[] = [
     slug: "websites-and-web-platforms", name: "Websites and web platforms", lines: ["Websites and", "web platforms"],
     short: "Websites that say plainly what you do, and platforms where several kinds of user share one system.",
     lede: "A website has one job: make clear what you do and get the right people in touch. A platform has a harder one: several kinds of user, one system, nothing contradicting itself.",
-    questions: ["Who are the different people who'll log in, and what does each need to see?", "What should a visitor do before they leave?", "Who updates the content after launch?"],
+    questions: ["Who are the different people who’ll log in, and what does each need to see?", "What should a visitor do before they leave?", "Who updates the content after launch?"],
     proof: ["quicklycart"], thisSite: true,
     stack: [
       { name: "Django", usedFor: "The platform", where: "QuicklyCart" },
@@ -207,7 +207,7 @@ export const nextService = (slug: ServiceSlug) => services[(services.findIndex(s
 
 export const home = {
   h1: "AWSAVYA designs and builds mobile apps, websites, custom software, and applied AI and automation.",
-  lede: "We're Vivek and Yash. Tell us how something works today, and we'll build the version that settles it.",
+  lede: "We’re Vivek and Yash. Tell us how something works today, and we’ll build the version that settles it.",
   // Readouts are set in mixed case (screen readers say "IOUs") and uppercased in CSS. Totals are sums of the sample amounts.
   readoutBefore: (ious: number, owed: string) => `${ious} IOUs · ${owed} owed · sample data`,
   readoutAfter: (transfers: number, moved: string) => `${transfers} transfers · ${moved} moved · sample data`,
@@ -236,9 +236,9 @@ export const work = {
   tryTitle: {
     tripsplit: "Settle a sample trip", build2buzz: "Drop a source", "har-apparels": "Log a sample batch", quicklycart: "Move a sample order",
   } satisfies Record<ProjectSlug, string>,
-  tryNote: "Sample data. A simplified version of the idea, not the app's production code.",
+  tryNote: "Sample data. A simplified version of the idea, not the app’s production code.",
   builtWithTitle: "Stack",
-  real: "What's real here: the product, its stack and the way it works. What isn't: every name, number and order on this page. That's sample data, redrawn in code.",
+  real: "What’s real here: the product, its stack and the way it works. What isn’t: every name, number and order on this page. That’s sample data, redrawn in code.",
   screenNote: "Interface redrawn in code for this site. Not a screenshot. Sample data.",
   next: "Next build", proofLink: (name: string) => `See how ${name} works`,
 } as const;
@@ -249,13 +249,13 @@ export const servicesPage = {
   stackLabel: "Typical stack",
   crossTitle: "Which build shows what.",
   crossCaption: "Which of our builds shows each kind of work",
-  crossLegend: "A bar means the build is that kind of work. A dash means it isn't that kind of product.",
+  crossLegend: "A bar means the build is that kind of work. A dash means it isn’t that kind of product.",
   crossEmpty: "Not that kind of product", thisWebsite: "This website",
-  askTitle: "What we'd ask first.", proof: "Proof", stackTitle: "Typical stack", alsoTitle: "We also build", next: "Next service",
+  askTitle: "What we’d ask first.", proof: "Proof", stackTitle: "Typical stack", alsoTitle: "We also build", next: "Next service",
 } as const;
 
 export const about = {
-  lead: "There's a V and a Y in AWSAVYA.", h1: "Vivek and Yash", smallLine: "AWSA··A",
+  lead: "There’s a V and a Y in AWSAVYA.", h1: "Vivek and Yash", smallLine: "AWSA··A",
   // Published by the owners on the classic site (classic-site-final: components/AnimatedSite.tsx).
   meaning: "AWSAVYA brings together Apps, Web, Software, Artificial Intelligence and Automation. The V and Y in the name stand for the founders, Vivek and Yash.",
   howTitle: "How we work.",
@@ -263,10 +263,10 @@ export const about = {
     { title: "You talk to the people who write the code.", body: "No account managers in between. The two of us scope it, design it and build it." },
     { title: "Scope comes in milestones.", body: "Each milestone ends with working software you can open and try." },
     { title: "Code your team can keep.", body: "Typed, readable code, and the notes to run it." },
-    { title: "A documented handover.", body: "You get the project's code and documentation, under the terms of the project agreement." },
+    { title: "A documented handover.", body: "You get the project’s code and documentation, under the terms of the project agreement." },
   ],
-  wontTitle: "What we won't do.",
-  wont: ["Show logos of clients we don't have.", "Put a number on this site we can't back up.", "Ship an AI feature that can't show where its answer came from."],
+  wontTitle: "What we won’t do.",
+  wont: ["Show logos of clients we don’t have.", "Put a number on this site we can’t back up.", "Ship an AI feature that can’t show where its answer came from."],
   phasesTitle: "How a first project usually runs.", ownWordsTitle: "In our own words.",
   // Plain answers for people and answer engines. Every answer repeats facts stated elsewhere on the site.
   faqTitle: "Questions about AWSAVYA.",
@@ -293,18 +293,18 @@ export const contact = {
   privacyLead: "We use what you send only to reply and to scope the work.", privacyLink: "How we handle it",
   name: "Your name", email: "Email", kind: "What kind of work?",
   chips: ["Mobile app", "Website or web platform", "Custom software", "AI or automation", "Not sure yet"],
-  today: "How does it work today?", todayHint: "Warts and all: the spreadsheet, the paper, the group chat.",
+  today: "How does it work today?", todayHint: "Warts and all: the spreadsheet, the paper, the group chat…",
   end: "What has to work at the end?", endHint: "Optional.",
   submit: "Send brief", sending: "Sending…", rail: ["Draft", "Sending", "Sent"], sentWord: "Sent",
-  sent: "Sent. We'll reply from hello@awsavya.in.", notSent: "Not sent", fallback: "Write to hello@awsavya.in instead.",
+  sent: "Sent. We’ll reply from hello@awsavya.in.", notSent: "Not sent", fallback: "Write to hello@awsavya.in instead.",
   again: "Send another brief",
   // Shown when a brief can't go. Every one ends with the email address, so there is always a way forward.
   failures: {
-    unconfigured: "Not sent. Email delivery isn't set up on this site yet. Write to hello@awsavya.in and we'll pick it up there.",
+    unconfigured: "Not sent. Email delivery isn’t set up on this site yet. Write to hello@awsavya.in and we’ll pick it up there.",
     tooFast: "Not sent. Please take a moment and try again.",
     blocked: "Not sent. Our spam filter stopped it. Write to hello@awsavya.in instead.",
     limited: "Not sent. Too many tries from this connection. Wait a while, or write to hello@awsavya.in.",
-    undelivered: "Not sent. We couldn't deliver it. Write to hello@awsavya.in instead.",
+    undelivered: "Not sent. We couldn’t deliver it. Write to hello@awsavya.in instead.",
   },
   errors: {
     name: "Add your name (at least 2 characters).",
@@ -315,7 +315,7 @@ export const contact = {
 
 export const notFound = {
   lines: ["Nothing to", "deliver."], sr: "Nothing to deliver.",
-  statement: "There's no page at this address. These letters won't settle either.",
+  statement: "There’s no page at this address. These letters won’t settle either.",
   home: "Take me home", work: "See the four builds",
 } as const;
 
@@ -328,18 +328,19 @@ export const closeRow = {
 export const footer = {
   signoff: (year: number) => `Built by Vivek and Yash. © ${year} AWSAVYA.`,
   end: "End of page",
-  motion: { legend: "Motion", on: "On", off: "Off", offNote: "Motion off. Everything's already settled.", onNote: "Motion on." },
+  motion: { legend: "Motion", on: "On", off: "Off", offNote: "Motion off. Everything’s already settled.", onNote: "Motion on." },
   menuNote: "Built by Vivek and Yash.",
   privacy: "Privacy",
 } as const;
 
 // Matches what the site actually does: the brief form's fields, sent from the browser to Web3Forms and on to
-// the Gmail inbox (components/pages/BriefForm.tsx), email to hello@awsavya.in hosted at NevTan, and one
-// localStorage key (the Motion choice). Update this if any of those change, including when briefs move off Gmail.
+// the Gmail inbox (components/pages/BriefForm.tsx), email to hello@awsavya.in hosted at NevTan, one
+// localStorage key (the Motion choice) and one sessionStorage key (an unsent brief draft). Update this if any of
+// those change, including when briefs move off Gmail.
 export const privacy = {
   h1: "Privacy.",
   statement: "We use what you send us in a brief to reply and to scope the work. Nothing else.",
-  updated: "Last updated November 2026",
+  updated: "Last updated December 2026",
   shortTitle: "The short version.",
   short: [
     "No advertising cookies, analytics trackers or social pixels.",
@@ -349,12 +350,12 @@ export const privacy = {
   ],
   detailTitle: "In detail.",
   detail: [
-    { title: "What we collect", body: ["Only what you type into the brief form, or send us by email: your name, your email, the kind of work, how it works today and what has to work at the end.", "We don't ask for payment details, government IDs or your location."] },
-    { title: "How we use it", body: ["To reply, to scope and estimate the work, and to follow up on the conversation you started. We won't add you to a newsletter without asking first."] },
+    { title: "What we collect", body: ["Only what you type into the brief form, or send us by email: your name, your email, the kind of work, how it works today and what has to work at the end.", "We don’t ask for payment details, government IDs or your location."] },
+    { title: "How we use it", body: ["To reply, to scope and estimate the work, and to follow up on the conversation you started. We won’t add you to a newsletter without asking first."] },
     { title: "How it reaches us", body: ["When you press Send, your browser sends the brief over HTTPS to Web3Forms, a form-delivery service, which emails it to us. Nothing goes through our own server.", "Briefs arrive in our Gmail inbox, so Google stores them for us. Emails you write to hello@awsavya.in arrive at NevTan, our email provider, which stores them for us."] },
-    { title: "Cookies and storage", body: ["This site sets no cookies. One setting is kept in your browser: your Motion On/Off choice. It stays on your device and is never sent to us."] },
+    { title: "Cookies and storage", body: ["This site sets no cookies. Two things are kept in your browser, and neither is sent to us: your Motion On/Off choice, and a brief you’ve started but not sent, so it’s still there if you visit another page first. The unsent brief is cleared when you send it or close the tab."] },
     { title: "Logs", body: ["Like most websites, our hosting provider keeps standard access logs (time, page, browser and IP address) for security and to stop abuse. When you send a brief, Web3Forms also receives your IP address, as any website you connect to does, and uses it to stop spam."] },
-    { title: "How long we keep it", body: ["Only as long as we need it to discuss your project, or while we work together. If a brief doesn't turn into a project, we keep it only as long as it takes to reply."] },
+    { title: "How long we keep it", body: ["Only as long as we need it to discuss your project, or while we work together. If a brief doesn’t turn into a project, we keep it only as long as it takes to reply."] },
     { title: "Your choices", body: ["You can ask for a copy of what we hold about you, ask us to correct it, ask us to delete it, or ask us to stop writing to you."] },
   ],
   askTitle: "Questions",
@@ -365,7 +366,7 @@ export const privacy = {
 export const pageMeta = {
   work: { title: "AWSAVYA work: four built projects", absolute: true, description: "TripSplit, Build2Buzz, Har Apparels and QuicklyCart: two Android apps, an AI pipeline and a web platform, built by AWSAVYA. Shown with sample data." },
   services: { title: "AWSAVYA services: apps, websites, software and AI", absolute: true, description: "AWSAVYA builds mobile apps, websites and web platforms, custom software, and applied AI and automation. Each one is backed by something we built." },
-  about: { title: "About AWSAVYA: Vivek and Yash's software studio", absolute: true, description: "AWSAVYA is Vivek and Yash's two-person software studio. What the name means, how we work, and answers to common questions." },
+  about: { title: "About AWSAVYA: Vivek and Yash’s software studio", absolute: true, description: "AWSAVYA is Vivek and Yash’s two-person software studio. What the name means, how we work, and answers to common questions." },
   contact: { title: "Contact AWSAVYA: start a brief", absolute: true, description: "Tell AWSAVYA how it works today and what has to work at the end. Or write to hello@awsavya.in." },
-  privacy: { title: "Privacy", description: "What AWSAVYA collects when you send a brief, how it's used and delivered, and how to have it corrected or deleted." },
+  privacy: { title: "Privacy", description: "What AWSAVYA collects when you send a brief, how it’s used and delivered, and how to have it corrected or deleted." },
 } as const;

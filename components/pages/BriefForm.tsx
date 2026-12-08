@@ -39,6 +39,35 @@ function withFallback(text: string) {
   return text.includes(site.email) ? text : `${text} ${contact.fallback}`;
 }
 
+// An unsent brief survives a visit to another page: it is kept in this tab's sessionStorage (cleared when the
+// tab closes) and removed once Web3Forms accepts it. The privacy page says so; keep the two in step.
+const DRAFT = "awsavya-brief-draft-v1";
+
+function saveDraft(v: Values) {
+  try {
+    if ([v.name, v.email, v.today, v.end].some(s => s.trim())) sessionStorage.setItem(DRAFT, JSON.stringify(v));
+    else sessionStorage.removeItem(DRAFT);
+  } catch { /* storage blocked: the draft lasts for this page */ }
+}
+
+function readDraft(): Values | null {
+  try {
+    const d: unknown = JSON.parse(sessionStorage.getItem(DRAFT) ?? "null");
+    if (!d || typeof d !== "object") return null;
+    const text = (k: keyof Values) => { const s = (d as Record<string, unknown>)[k]; return typeof s === "string" ? s : ""; };
+    const service = text("service");
+    return {
+      name: text("name").slice(0, MAX.name), email: text("email").slice(0, MAX.email),
+      service: (contact.chips as readonly string[]).includes(service) ? service : EMPTY.service,
+      today: text("today").slice(0, MAX.today), end: text("end").slice(0, MAX.end),
+    };
+  } catch { return null; }
+}
+
+function clearDraft() {
+  try { sessionStorage.removeItem(DRAFT); } catch { /* storage blocked */ }
+}
+
 /**
  * The brief ticket. The visitor's browser sends it straight to Web3Forms: their free plan refuses calls
  * from a server (HTTP 403), and its access key is public by design (it can only send to our inbox). The key
@@ -76,7 +105,15 @@ export function BriefForm({ accessKey }: { accessKey?: string }) {
   const sending = stage === "sending";
 
   // The 3-second bot check counts from when the form was ready, not from when the page was built.
-  useEffect(() => { startedAt.current = performance.now(); }, []);
+  // A restored draft was typed on an earlier visit, so it counts as having waited already.
+  useEffect(() => {
+    startedAt.current = performance.now();
+    const draft = readDraft();
+    // Restored after mount on purpose: sessionStorage exists only in the browser, so reading it during render
+    // would make the server's empty form and the client's restored one disagree at hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (draft) { setValues(draft); startedAt.current -= MIN_FILL_MS; }
+  }, []);
   useEffect(() => () => { request.current?.abort(); floodAnim.current?.kill(); }, []);
 
   // SENDING: hop across four ticks for as long as the request is pending (TRACK, 0.18s hops). Off: no hops.
@@ -98,6 +135,7 @@ export function BriefForm({ accessKey }: { accessKey?: string }) {
 
   const update = (k: keyof Values, v: string) => {
     setValues(prev => ({ ...prev, [k]: v }));
+    saveDraft({ ...values, [k]: v });
     if (k in serverErr) setServerErr(prev => ({ ...prev, [k]: false }));
     if (stage === "failed") setStage("draft"); // editing after a failure starts a new draft
   };
@@ -185,6 +223,7 @@ export function BriefForm({ accessKey }: { accessKey?: string }) {
     request.current = null;
 
     if (ok) {
+      clearDraft();
       setValues(EMPTY);
       setShown({ name: false, email: false, today: false });
       startedAt.current = performance.now();
@@ -240,7 +279,7 @@ export function BriefForm({ accessKey }: { accessKey?: string }) {
       </fieldset>
 
       {field("today", contact.today, (desc, invalid) => (
-        <textarea id={id("today")} name="today" className="pg-input" required rows={6} maxLength={MAX.today}
+        <textarea id={id("today")} name="today" className="pg-input" required rows={6} maxLength={MAX.today} autoComplete="off"
           placeholder={contact.todayHint} value={values.today} readOnly={sending}
           aria-invalid={invalid || undefined} aria-describedby={desc}
           onChange={e => update("today", e.target.value)} onBlur={() => reveal("today")} />
@@ -250,7 +289,7 @@ export function BriefForm({ accessKey }: { accessKey?: string }) {
         <label className="t-label pg-field__label" htmlFor={id("end")}>
           {contact.end} <span className="t-small fg-2 pg-field__hint">{contact.endHint}</span>
         </label>
-        <textarea id={id("end")} name="end" className="pg-input" rows={4} maxLength={MAX.end}
+        <textarea id={id("end")} name="end" className="pg-input" rows={4} maxLength={MAX.end} autoComplete="off"
           value={values.end} readOnly={sending} onChange={e => update("end", e.target.value)} />
       </div>
 
