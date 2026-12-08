@@ -206,8 +206,9 @@ export const serviceBySlug = (slug: string) => services.find(s => s.slug === slu
 export const nextService = (slug: ServiceSlug) => services[(services.findIndex(s => s.slug === slug) + 1) % services.length];
 
 export const home = {
-  h1: "AWSAVYA designs and builds mobile apps, websites, custom software, and applied AI and automation.",
-  lede: "We’re Vivek and Yash. Tell us how something works today, and we’ll build the version that settles it.",
+  // The promise leads; the lede is the definitional sentence (what we build, who we are), so it stays on the page.
+  h1Lines: ["Send us the messy version.", "We’ll build the version that settles it."],
+  lede: "We’re Vivek and Yash, a two-person studio. We design and build mobile apps, websites, custom software, and applied AI and automation.",
   // Readouts are set in mixed case (screen readers say "IOUs") and uppercased in CSS. Totals are sums of the sample amounts.
   readoutBefore: (ious: number, owed: string) => `${ious} IOUs · ${owed} owed · sample data`,
   readoutAfter: (transfers: number, moved: string) => `${transfers} transfers · ${moved} moved · sample data`,
@@ -221,6 +222,7 @@ export const home = {
   lineupTitle: "Four builds. All ours.",
   lineupStatement: "No client logos yet. These are four products we designed and built ourselves, redrawn here in code with sample data.",
   lineupMore: "How each one works",
+  moreBuildsTitle: "Three more builds",
   takeOnTitle: "What we take on.", takeOnMore: "All four services",
   vyStatement: "Two of these letters write the code.",
   vyBody: "Vivek and Yash. You talk to the two people who design and build it.", vyLink: "About us",
@@ -290,6 +292,13 @@ export const contact = {
   h1Lines: ["Start a", "brief."],
   statement: "Tell us how it works today and what has to work at the end. One of us replies from hello@awsavya.in.",
   aside: "Prefer email? Write to hello@awsavya.in. We read every brief ourselves.",
+  // Each step restates a fact published elsewhere (this statement, phases[0], about.how): change them together.
+  nextTitle: "What happens next",
+  next: [
+    "One of us reads your brief and replies from hello@awsavya.in.",
+    "A first project usually starts with an architecture sprint of about 1–2 weeks: a feasibility check, an interactive prototype and a plan.",
+    "At handover you get the project’s code and documentation, under the terms of the project agreement.",
+  ],
   privacyLead: "We use what you send only to reply and to scope the work.", privacyLink: "How we handle it",
   name: "Your name", email: "Email", kind: "What kind of work?",
   chips: ["Mobile app", "Website or web platform", "Custom software", "AI or automation", "Not sure yet"],

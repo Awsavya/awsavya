@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BarLink } from "@/components/chrome/Bar";
 import { CloseRow } from "@/components/chrome/CloseRow";
 import { Page } from "@/components/chrome/Page";
 import { Section } from "@/components/chrome/Section";
@@ -7,7 +8,7 @@ import TakeOn from "@/components/home/TakeOn";
 import VYTeaser from "@/components/home/VYTeaser";
 import Lineup from "@/components/work/Lineup";
 import { pageMetadata } from "@/lib/meta";
-import { home, site } from "@/lib/site";
+import { cta, home, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({ description: site.description, path: "/" });
 
@@ -30,8 +31,13 @@ export default function Home() {
     <Page id="home">
       <Section ground="paper" id="top" labelledBy="home-h1" className="home-hero">
         <div className="grid7 home-hero__head">
-          <h1 id="home-h1" className="t-statement t-statement--strong home-hero__h1" tabIndex={-1}>{home.h1}</h1>
+          <h1 id="home-h1" className="t-statement t-statement--strong home-hero__h1" tabIndex={-1}>
+            {/* One sentence per line from 640px up; the space keeps the accessible name whole. */}
+            <span className="home-hero__line">{home.h1Lines[0]}</span> <span className="home-hero__line">{home.h1Lines[1]}</span>
+          </h1>
           <p className="t-body home-hero__lede">{home.lede}</p>
+          {/* The page's one primary action, in the first screen. Settle up below is the secondary (line) button. */}
+          <div className="home-hero__act"><BarLink href={cta.href}>{cta.label}</BarLink></div>
         </div>
         <SettleHero />
       </Section>

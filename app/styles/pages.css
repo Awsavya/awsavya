@@ -173,8 +173,9 @@ html[data-motion="off"] .pg-srow__nm{ --wdth: 88 !important; }
 @media (max-width: 639px){ .pg-phase > *{ grid-column: a1 / end; } }
 
 /* ------------------------------------------------------------------ contact: the brief ticket */
-/* The poster gets its own cap between --cap-l and --cap-xl, so the first field stays above the fold. */
-.pg-contact-h1{ --cap: min(13rem, 24svh); }
+/* The poster gets its own cap, sized so the name, email and kind-of-work fields sit in the first screen. */
+.pg-contact-h1{ --cap: min(10rem, 17svh); }
+[data-page="contact"] > .sec:first-child{ padding-top: var(--s-6); }
 .pg-form-col{ grid-column: a1 / v; }
 .pg-aside{ grid-column: y / end; align-self: start; padding-top: var(--s-4); border-top: 1px solid var(--hair); }
 @media (max-width: 1023px){
@@ -182,6 +183,11 @@ html[data-motion="off"] .pg-srow__nm{ --wdth: 88 !important; }
   .pg-aside{ grid-column: a4 / end; }
 }
 @media (max-width: 639px){ .pg-aside{ grid-column: a1 / end; } }
+/* What happens next: three numbered steps, the email and privacy line after them. */
+.pg-next__title{ margin-bottom: var(--s-3); }
+ol.pg-next{ display: grid; row-gap: var(--s-2); margin-bottom: var(--s-4); counter-reset: pg-next; } /* ol.: outranks the ol[class] reset */
+.pg-next__step{ position: relative; padding-left: 3ch; counter-increment: pg-next; }
+.pg-next__step::before{ content: counter(pg-next); position: absolute; left: 0; font-family: var(--font-data); font-variant-numeric: tabular-nums; color: var(--fg-2); }
 
 .pg-brief{ --pg-fault: var(--fault); display: grid; row-gap: var(--s-6); padding-top: var(--s-5); border-top: 4px solid var(--fg); }
 [data-ground="ink"] .pg-brief{ --pg-fault: var(--fault-lift); }

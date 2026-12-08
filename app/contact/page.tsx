@@ -23,10 +23,16 @@ export default function Contact() {
           <p className="t-statement pg-c-a4">{contact.statement}</p>
           {/* Web3Forms keys are public by design; read at build time from the Vercel variable. */}
           <div className="pg-form-col"><BriefForm accessKey={process.env.WEB3FORMS_ACCESS_KEY} /></div>
-          <p className="t-small pg-aside">
-            {asideLead}<a className="inline-link" href={`mailto:${site.email}`}>{site.email}</a>{asideTail}{" "}
-            {contact.privacyLead} <DeliverLink href="/privacy" className="inline-link">{contact.privacyLink}</DeliverLink>.
-          </p>
+          <div className="pg-aside">
+            <h2 className="t-label pg-next__title">{contact.nextTitle}</h2>
+            <ol className="pg-next">
+              {contact.next.map(step => <li key={step} className="t-small pg-next__step">{step}</li>)}
+            </ol>
+            <p className="t-small fg-2">
+              {asideLead}<a className="inline-link" href={`mailto:${site.email}`}>{site.email}</a>{asideTail}{" "}
+              {contact.privacyLead} <DeliverLink href="/privacy" className="inline-link">{contact.privacyLink}</DeliverLink>.
+            </p>
+          </div>
         </div>
       </Section>
       <JsonLd data={breadcrumbList([{ name: "Contact", path: "/contact" }])} />

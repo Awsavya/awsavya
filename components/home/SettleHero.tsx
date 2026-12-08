@@ -120,7 +120,7 @@ export default function SettleHero() {
           <p className="t-small fg-2 home-readout__caption">{home.caption}</p>
         </div>
         <BarButton
-          className="home-hero__cta" label={label} aria-describedby="home-band-desc" aria-disabled={busy ? true : undefined}
+          className="home-hero__cta" tone="line" label={label} aria-describedby="home-band-desc" aria-disabled={busy ? true : undefined}
           onClick={() => api.current?.press()}
         />
         <p className="t-label home-hint" aria-hidden="true">

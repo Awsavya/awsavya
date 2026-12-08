@@ -1,6 +1,6 @@
 import { DeliverLink } from "@/components/chrome/DeliverLink";
 import { Section } from "@/components/chrome/Section";
-import { home, site } from "@/lib/site";
+import { about, home, site } from "@/lib/site";
 
 /** Home §7. A static mini mark with V and Y lit and the other five letters dimmed (decorative), then the point of it. */
 export default function VYTeaser() {
@@ -14,6 +14,14 @@ export default function VYTeaser() {
         </p>
         <h2 id="home-vy-title" className="t-statement home-vy__title">{home.vyStatement}</h2>
         <p className="t-body home-vy__body">{home.vyBody}</p>
+        {/* How we work, from the About page (the first point is the body above): one source, two places. */}
+        <ul className="home-vy__points">
+          {about.how.slice(1).map(h => (
+            <li key={h.title} className="t-body home-vy__point">
+              <span className="home-vy__point-title">{h.title}</span> {h.body}
+            </li>
+          ))}
+        </ul>
         <p className="home-vy__link">
           <DeliverLink href="/about" className="bar-link t-label">{home.vyLink}</DeliverLink>
         </p>
