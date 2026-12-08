@@ -45,7 +45,7 @@ export default async function ProjectDetail({ params }: Props) {
     { k: work.facts.platform, v: p.platform },
     { k: work.facts.stack, v: p.stack.slice(0, 3).map(s => s.name).join(" · ") },
     { k: work.facts.builtBy, v: work.builtBy },
-    { k: work.facts.status, v: work.status },
+    { k: work.facts.status, v: p.inUse ? `${p.inUse} · ${work.status}` : work.status },
   ];
 
   return (

@@ -1,5 +1,6 @@
-// All visible copy and content data. Product facts come only from the owner's earlier lib/site.ts and
-// lib/project-studies.ts (see git tag classic-site-final), in modest wording.
+// All visible copy and content data. Product facts come from each project's own repository (checked
+// December 2026: vyom027/TripSplit, gosaiyash/Build2Buzz, vyom027/Har-ERP-Backend, gosaiyash/QuicklyCart),
+// in modest wording. Re-check the repository before changing a project's stack or states.
 export type Ground = "paper" | "silver" | "ink";
 export type ProjectSlug = "tripsplit" | "build2buzz" | "har-apparels" | "quicklycart";
 export type ServiceSlug = "mobile-apps" | "websites-and-web-platforms" | "custom-software" | "applied-ai-and-automation";
@@ -36,13 +37,16 @@ export type ProjectState = { key: string; label: string; line: string };
 export type StackItem = { name: string; usedFor: string };
 export type Project = {
   slug: ProjectSlug; name: string; label: "Built project"; platform: string; frame: "android" | "browser";
+  // Set only where the owners have confirmed the build is in real use (Har Apparels: in use at the plant, confirmed
+  // December 2026). Say "in use" and nothing more: no factory name, no user numbers, and never "client".
+  inUse: "In use" | null;
   lineupGround: Ground; endWord: string; oneLine: string; caption: string; question: string; tangle: string;
   states: readonly ProjectState[]; stack: readonly StackItem[]; services: readonly ServiceSlug[];
 };
 
 export const projects: readonly Project[] = [
   {
-    slug: "tripsplit", name: "TripSplit", label: "Built project", platform: "Android · offline-first", frame: "android",
+    slug: "tripsplit", name: "TripSplit", label: "Built project", platform: "Android · offline-first", frame: "android", inUse: null,
     lineupGround: "ink", endWord: "Settled",
     oneLine: "An Android app that splits a group’s expenses, keeps working offline, and reduces what the group owes to fewer transfers.",
     caption: "Android, offline-first group expenses. Built project.",
@@ -63,66 +67,68 @@ export const projects: readonly Project[] = [
     services: ["mobile-apps"],
   },
   {
-    slug: "build2buzz", name: "Build2Buzz", label: "Built project", platform: "AI pipeline · Python", frame: "browser",
+    slug: "build2buzz", name: "Build2Buzz", label: "Built project", platform: "Local AI app · Python", frame: "browser", inUse: null,
     lineupGround: "paper", endWord: "Grounded",
-    oneLine: "An AI pipeline that drafts release posts from facts in a project’s repository and what it observes in the live demo, for a person to review.",
-    caption: "An AI pipeline that drafts release posts from repo facts and the live demo. Built project.",
-    question: "Which sentences are true?",
-    tangle: "AI writing tools can describe features that don’t exist, because nothing ties a sentence to the code. Build2Buzz keeps three things apart: what the repository documents, what the live demo shows, and what the AI writes. A person reviews the draft with the evidence beside it.",
+    oneLine: "A local app that drafts LinkedIn posts about a project from its README and what it sees in the live demo, for a person to approve before anything is posted.",
+    caption: "Drafts LinkedIn posts from a project’s README and live demo, for a person to approve. Built project.",
+    question: "What is this post based on?",
+    tangle: "AI writing tools can describe features that don’t exist, because nothing ties the text to the product. Build2Buzz collects the evidence first: what the README documents and what the live demo shows. The draft keeps a link to the evidence it used, and a person approves it before it’s posted.",
     states: [
-      { key: "facts", label: "Repo facts", line: "Facts are read from the repository’s documentation." },
+      { key: "facts", label: "Repo facts", line: "Facts are read from the project’s README." },
       { key: "observed", label: "Demo seen", line: "A headless browser opens the live demo and records what it actually sees." },
-      { key: "draft", label: "Draft", line: "The draft is written from those two lists, and each sentence points to its evidence." },
-      { key: "review", label: "Review", line: "A person reviews the draft, with a character limit and the evidence beside each sentence." },
+      { key: "draft", label: "Draft", line: "An AI model writes the draft from that evidence, and the draft keeps a link to each item it used." },
+      { key: "review", label: "Review", line: "A person reviews the draft beside its evidence, within a character limit, and approves it before it’s posted." },
     ],
     stack: [
-      { name: "Python", usedFor: "The pipeline." },
+      { name: "Python", usedFor: "The app, which runs on your own computer." },
+      { name: "FastAPI and Jinja2", usedFor: "The review screen, opened in the browser." },
       { name: "Playwright (Chromium)", usedFor: "Opens the live demo and records what it sees." },
-      { name: "LLM APIs (Anthropic, OpenAI)", usedFor: "Write the draft from the collected evidence." },
-      { name: "PySide (Qt)", usedFor: "The review screen." },
+      { name: "AI models (OpenAI, Anthropic, Gemini or a local model)", usedFor: "Write the draft from the collected evidence." },
       { name: "LinkedIn REST API", usedFor: "Publishes a post once it’s approved." },
     ],
     services: ["applied-ai-and-automation"],
   },
   {
-    slug: "har-apparels", name: "Har Apparels", label: "Built project", platform: "Android · shop floor", frame: "android",
+    slug: "har-apparels", name: "Har Apparels", label: "Built project", platform: "App and website · Flutter, Django", frame: "android", inUse: "In use",
     lineupGround: "silver", endWord: "Tracked",
-    oneLine: "An Android app for the shop floor, built for a denim manufacturing plant. Each batch is tracked from the denim roll through cutting and sewing to final QC.",
-    caption: "An Android shop-floor app for a denim manufacturing plant. Built project.",
-    question: "Where is this batch?",
-    tangle: "On a garment shop floor, fabric use, material requests and handoffs between shifts are easy to lose track of on paper. Har Apparels gives each role on the floor a simple screen for its part of a batch, with large buttons and clear status.",
+    oneLine: "Factory software in use at a denim manufacturing plant, as a Flutter app and a Django website. It follows the fabric from the rolls that arrive to the pieces each worker makes, and what they’re paid.",
+    caption: "Factory software in use at a denim manufacturing plant: a Flutter app and a Django website. Built project.",
+    question: "Where is this lot?",
+    tangle: "In a garment factory, the fabric that arrives, the metres cut and the pieces each worker makes are easy to lose track of in paper registers, and wages are worked out from them. Har Apparels keeps all of it in one system, on the website and in the app, and each worker can see their own entries.",
     states: [
-      { key: "roll", label: "Roll", line: "A denim roll is issued to the batch and the length used is logged." },
-      { key: "cutting", label: "Cutting", line: "The cutting master logs the cut." },
-      { key: "sewing", label: "Sewing", line: "The batch moves to sewing on the floor." },
-      { key: "qc", label: "Final QC", line: "The batch reaches its final quality check." },
+      { key: "inward", label: "Inward", line: "Fabric arrives on a challan and is logged roll by roll, in metres." },
+      { key: "cutting", label: "Cutting", line: "A cutting job card records the rolls and metres used, the size ratio and deductions such as damage and wastage." },
+      { key: "production", label: "Production", line: "Each worker’s work is entered by operation: the pieces made and the rate per piece." },
+      { key: "payments", label: "Payments", line: "Wages follow from the work entries, with payments, receipts and reports as PDF or Excel." },
     ],
     stack: [
-      { name: "Kotlin", usedFor: "The app itself." },
-      { name: "Android SDK, Material Design", usedFor: "A high-contrast interface with large touch targets." },
-      { name: "Room (local storage)", usedFor: "Keeps the floor’s data on the phone." },
-      { name: "REST backend", usedFor: "The server the app talks to." },
+      { name: "Flutter (Dart)", usedFor: "The Android app." },
+      { name: "Django and HTMX", usedFor: "The website, and the server behind the app." },
+      { name: "Django REST Framework, JWT", usedFor: "The API the app signs in to and works through." },
+      { name: "SQLite", usedFor: "The factory’s records." },
+      { name: "PDF and Excel export", usedFor: "Reports, ledgers and payment receipts." },
     ],
-    services: ["mobile-apps", "custom-software"],
+    services: ["mobile-apps", "websites-and-web-platforms", "custom-software"],
   },
   {
-    slug: "quicklycart", name: "QuicklyCart", label: "Built project", platform: "Web platform · Django", frame: "browser",
+    slug: "quicklycart", name: "QuicklyCart", label: "Built project", platform: "Web platform · Django", frame: "browser", inUse: null,
     lineupGround: "ink", endWord: "Delivered",
     oneLine: "A local commerce platform where customers, stores, riders and admins each see the same order from their side.",
     caption: "Local commerce for customers, stores and delivery riders. Built project.",
     question: "Where is my order?",
-    tangle: "A local order passes through a customer, a store and a rider, with an admin keeping the platform running. If each works from a different channel, nobody is sure what state the order is in. QuicklyCart keeps one order and moves it one step at a time, and a repeated step doesn’t move it twice.",
+    tangle: "A local order passes through a customer, a store and a rider, with an admin keeping the platform running. If each works from a different channel, nobody is sure what state the order is in. QuicklyCart keeps one order that all four see, each from their own portal.",
     states: [
       { key: "placed", label: "Placed", line: "The customer places the order." },
-      { key: "store", label: "At store", line: "The store confirms it and packs it." },
-      { key: "rider", label: "With rider", line: "A verified rider is assigned and picks it up." },
+      { key: "store", label: "At store", line: "The store prepares it and marks it ready for delivery." },
+      { key: "rider", label: "With rider", line: "A rider approved by the admin accepts it and picks it up." },
       { key: "delivered", label: "Delivered", line: "The rider confirms delivery." },
     ],
     stack: [
       { name: "Django (Python)", usedFor: "The platform and its four portals." },
-      { name: "PostgreSQL", usedFor: "Orders, stores and stock." },
-      { name: "REST API", usedFor: "The order and store endpoints." },
-      { name: "Bootstrap 5, CSS and JavaScript", usedFor: "The interfaces." },
+      { name: "SQLite", usedFor: "Orders, stores and products." },
+      { name: "Django templates and JavaScript", usedFor: "The four portals’ screens." },
+      { name: "JSON endpoints", usedFor: "Cart and order updates without reloading the page." },
+      { name: "Email one-time codes", usedFor: "Confirm a new account’s email address." },
     ],
     services: ["websites-and-web-platforms", "custom-software"],
   },
@@ -139,36 +145,36 @@ export type Service = {
 export const services: readonly Service[] = [
   {
     slug: "mobile-apps", name: "Mobile apps", lines: ["Mobile apps"],
-    short: "Android apps for people away from a desk: on a trip with patchy coverage, on a factory floor.",
-    lede: "We build Android apps for people who use them away from a desk. Both of our mobile builds were made for that: one for group trips, one for a factory floor.",
+    short: "Mobile apps for people away from a desk: on a trip with patchy coverage, or in a factory.",
+    lede: "We build mobile apps for people who use them away from a desk. Both of our mobile builds were made for that: one for group trips, in Kotlin, and one in use at a garment factory, in Flutter.",
     questions: ["Does it have to work offline?", "Who installs it: your team, or the public?", "Android only, or iPhone too?"],
     proof: ["tripsplit", "har-apparels"], thisSite: false,
     stack: [
-      { name: "Kotlin", usedFor: "The apps themselves", where: "TripSplit, Har Apparels" },
-      { name: "Jetpack Compose", usedFor: "Interface", where: "TripSplit" },
-      { name: "Room", usedFor: "Data kept on the phone", where: "TripSplit, Har Apparels" },
+      { name: "Kotlin and Jetpack Compose", usedFor: "A native Android app", where: "TripSplit" },
+      { name: "Room", usedFor: "Data kept on the phone", where: "TripSplit" },
       { name: "Firebase Firestore", usedFor: "Sync between phones", where: "TripSplit" },
-      { name: "Material Design", usedFor: "Large, high-contrast controls", where: "Har Apparels" },
+      { name: "Flutter (Dart)", usedFor: "An app from one cross-platform codebase", where: "Har Apparels" },
+      { name: "Django REST Framework", usedFor: "The API the app talks to", where: "Har Apparels" },
     ],
-    also: ["Cross-platform apps with React Native, when that fits better", "Installable web apps (PWAs)", "Offline-first apps that sync when they can"],
+    also: ["Apps for Android and iPhone from one Flutter codebase", "Installable web apps (PWAs)", "Offline-first apps that sync when they can"],
     formChip: "Mobile app",
-    metaDescription: "AWSAVYA builds Android apps for people who use them away from a desk, backed by two of our own builds: TripSplit and Har Apparels.",
+    metaDescription: "AWSAVYA builds mobile apps, in Kotlin or Flutter, for people who use them away from a desk. Backed by two of our own builds: TripSplit and Har Apparels.",
   },
   {
     slug: "websites-and-web-platforms", name: "Websites and web platforms", lines: ["Websites and", "web platforms"],
     short: "Websites that say plainly what you do, and platforms where several kinds of user share one system.",
     lede: "A website has one job: make clear what you do and get the right people in touch. A platform has a harder one: several kinds of user, one system, nothing contradicting itself.",
     questions: ["Who are the different people who’ll log in, and what does each need to see?", "What should a visitor do before they leave?", "Who updates the content after launch?"],
-    proof: ["quicklycart"], thisSite: true,
+    proof: ["quicklycart", "har-apparels"], thisSite: true,
     stack: [
-      { name: "Django", usedFor: "The platform", where: "QuicklyCart" },
-      { name: "PostgreSQL", usedFor: "Orders, stores and stock", where: "QuicklyCart" },
-      { name: "REST API", usedFor: "Endpoints", where: "QuicklyCart" },
+      { name: "Django", usedFor: "Platforms with several kinds of user", where: "QuicklyCart, Har Apparels" },
+      { name: "HTMX", usedFor: "Page updates without a full reload", where: "Har Apparels" },
+      { name: "Email one-time codes", usedFor: "Sign-up checks", where: "QuicklyCart" },
       { name: "Next.js and GSAP", usedFor: "This site and its motion", where: "This website" },
     ],
     also: ["Company and product websites", "Web platforms with several kinds of user", "Accessible, fast pages"],
     formChip: "Website or web platform",
-    metaDescription: "AWSAVYA builds websites that say plainly what you do, and web platforms where several kinds of user share one system. Backed by QuicklyCart.",
+    metaDescription: "AWSAVYA builds websites that say plainly what you do, and web platforms where several kinds of user share one system. Backed by QuicklyCart and Har Apparels.",
   },
   {
     slug: "custom-software", name: "Custom software", lines: ["Custom", "software"],
@@ -177,9 +183,9 @@ export const services: readonly Service[] = [
     questions: ["What runs this today: paper, a spreadsheet or another tool?", "Who enters the data, and who needs to read it?", "What has to happen at the end of a shift, a day or a month?"],
     proof: ["har-apparels", "quicklycart"], thisSite: false,
     stack: [
-      { name: "Kotlin, Android SDK", usedFor: "The shop-floor app", where: "Har Apparels" },
-      { name: "Django, PostgreSQL", usedFor: "Order handling for several stores", where: "QuicklyCart" },
-      { name: "REST backend", usedFor: "The server behind the floor app", where: "Har Apparels" },
+      { name: "Flutter and Django", usedFor: "A factory’s records, as an app and a website", where: "Har Apparels" },
+      { name: "Django", usedFor: "Order handling for several stores", where: "QuicklyCart" },
+      { name: "PDF and Excel export", usedFor: "Reports, ledgers and payment receipts", where: "Har Apparels" },
     ],
     also: ["Operations dashboards", "Client portals", "Internal tools", "API integrations"],
     formChip: "Custom software",
@@ -188,14 +194,14 @@ export const services: readonly Service[] = [
   {
     slug: "applied-ai-and-automation", name: "Applied AI and automation", lines: ["Applied AI and", "automation"],
     short: "AI that writes from evidence, and automations that take repeat work off people.",
-    lede: "We use AI where its output can be checked. Build2Buzz drafts only from facts in a repository and what it sees in a live demo, and a person reviews the draft before it goes anywhere.",
+    lede: "We use AI where its output can be checked. Build2Buzz drafts from a project’s README and what it sees in a live demo, and a person approves the draft before it’s posted.",
     questions: ["What should the AI be allowed to say, and where does it get that from?", "Who checks the output before it goes anywhere?", "Which repeat task takes the most hours each week?"],
     proof: ["build2buzz"], thisSite: false,
     stack: [
-      { name: "Python", usedFor: "The pipeline", where: "Build2Buzz" },
+      { name: "Python", usedFor: "The app", where: "Build2Buzz" },
       { name: "Playwright", usedFor: "Reading a live demo", where: "Build2Buzz" },
-      { name: "LLM APIs (Anthropic, OpenAI)", usedFor: "Drafting from collected evidence", where: "Build2Buzz" },
-      { name: "PySide (Qt)", usedFor: "The review screen", where: "Build2Buzz" },
+      { name: "AI models (OpenAI, Anthropic, Gemini or local)", usedFor: "Drafting from collected evidence", where: "Build2Buzz" },
+      { name: "FastAPI and Jinja2", usedFor: "The review screen", where: "Build2Buzz" },
     ],
     also: ["Assistants that answer from your own documents", "Search across your documents", "Workflow automation between the tools you already use", "Webhooks and scheduled jobs"],
     formChip: "AI or automation",
@@ -230,13 +236,13 @@ export const home = {
 
 export const work = {
   h1: "Four builds.",
-  statement: "Two Android apps, an AI pipeline and a web platform. Designed and built by us, shown with sample data.",
+  statement: "A trip app, factory software, an AI drafting app and a commerce platform. Designed and built by us, shown with sample data.",
   label: "Built project · not client work",
   facts: { platform: "Platform", stack: "Stack", builtBy: "Built by", status: "Status" },
   builtBy: "Vivek and Yash", status: "Built project · not client work",
   statesTitle: (endWord: string) => `How it gets to ${endWord.toLowerCase()}`,
   tryTitle: {
-    tripsplit: "Settle a sample trip", build2buzz: "Drop a source", "har-apparels": "Log a sample batch", quicklycart: "Move a sample order",
+    tripsplit: "Settle a sample trip", build2buzz: "Drop a source", "har-apparels": "Log a sample lot", quicklycart: "Move a sample order",
   } satisfies Record<ProjectSlug, string>,
   tryNote: "Sample data. A simplified version of the idea, not the app’s production code.",
   builtWithTitle: "Stack",
@@ -276,7 +282,7 @@ export const about = {
     { q: "What is AWSAVYA?", a: "AWSAVYA is a two-person software studio run by Vivek and Yash. We design and build mobile apps, websites and web platforms, custom software, and applied AI and automation." },
     { q: "What does the name AWSAVYA mean?", a: "AWSAVYA brings together Apps, Web, Software, Artificial Intelligence and Automation. The V and Y in the name stand for the founders, Vivek and Yash." },
     { q: "Who will I work with?", a: "Vivek and Yash. You talk to the two people who scope, design and build the work, with no account managers in between." },
-    { q: "What has AWSAVYA built?", a: "Four products of our own: TripSplit, an offline-first Android app for group expenses; Build2Buzz, an AI pipeline that drafts release posts from evidence for a person to review; Har Apparels, an Android shop-floor app for a denim manufacturing plant; and QuicklyCart, a local commerce web platform. They are built projects, not client work, and the previews on this site use sample data." },
+    { q: "What has AWSAVYA built?", a: "Four products of our own: TripSplit, an offline-first Android app for group expenses; Build2Buzz, an AI app that drafts LinkedIn posts from a project’s README and live demo for a person to approve; Har Apparels, factory software in use at a denim manufacturing plant, as a Flutter app and a Django website; and QuicklyCart, a local commerce web platform. They are built projects, not client work, and the previews on this site use sample data." },
     { q: "How long does a first project take?", a: "As an indicative estimate: an architecture sprint of about 1–2 weeks, then a focused MVP of about 3–6 weeks. Larger products take about 8–12 weeks or longer. Schedules are confirmed after scoping." },
     { q: "How do I start a project with AWSAVYA?", a: "Send a brief from the contact page, or write to hello@awsavya.in. One of us replies." },
   ],
@@ -373,7 +379,7 @@ export const privacy = {
 
 // Brand-first titles (absolute: shown as written, without the " · AWSAVYA" suffix). Descriptions stay under 160 characters.
 export const pageMeta = {
-  work: { title: "AWSAVYA work: four built projects", absolute: true, description: "TripSplit, Build2Buzz, Har Apparels and QuicklyCart: two Android apps, an AI pipeline and a web platform, built by AWSAVYA. Shown with sample data." },
+  work: { title: "AWSAVYA work: four built projects", absolute: true, description: "TripSplit, Build2Buzz, Har Apparels and QuicklyCart: a trip app, factory software, an AI drafting app and a commerce platform, built by AWSAVYA." },
   services: { title: "AWSAVYA services: apps, websites, software and AI", absolute: true, description: "AWSAVYA builds mobile apps, websites and web platforms, custom software, and applied AI and automation. Each one is backed by something we built." },
   about: { title: "About AWSAVYA: Vivek and Yash’s software studio", absolute: true, description: "AWSAVYA is Vivek and Yash’s two-person software studio. What the name means, how we work, and answers to common questions." },
   contact: { title: "Contact AWSAVYA: start a brief", absolute: true, description: "Tell AWSAVYA how it works today and what has to work at the end. Or write to hello@awsavya.in." },

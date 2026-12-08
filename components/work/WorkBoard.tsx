@@ -27,7 +27,7 @@ export function WorkBoard() {
               }
               facts={
                 <p className="t-small work-row__facts">
-                  <span>{p.platform}</span>
+                  <span>{p.platform}{p.inUse ? ` · ${p.inUse}` : null}</span>
                   <span>{p.stack.slice(0, 3).map(s => s.name).join(" · ")}</span>
                 </p>
               }

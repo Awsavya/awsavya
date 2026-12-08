@@ -28,7 +28,7 @@ export default function Lineup() {
             <li key={p.slug} className="home-builds__item">
               <DeliverLink href={`/work/${p.slug}`} className="grid7 home-builds__row">
                 <h4 className="t-statement t-statement--strong home-builds__name"><span className="home-builds__text">{p.name}</span></h4>
-                <p className="t-label fg-2 home-builds__platform">{p.platform} · {p.label}</p>
+                <p className="t-label fg-2 home-builds__platform">{p.platform} · {p.label}{p.inUse ? ` · ${p.inUse}` : null}</p>
                 <p className="t-body home-builds__line">{p.oneLine}</p>
               </DeliverLink>
             </li>

@@ -1,6 +1,6 @@
 // Sample data for the four redrawn interfaces (spec §6). Every name, number and order here is SAMPLE DATA:
 // fictional, made up for this site, and labelled as such wherever it is shown. Product facts behind the
-// screens come only from the owner's lib/site.ts and lib/project-studies.ts. Totals, balances, transfers,
+// screens come only from lib/site.ts, which is checked against each project's repository. Totals, balances, transfers,
 // counts and character counts are always computed from these values, never typed.
 import { expenseIous, formatAmount, settle, type Expense, type Transfer } from "@/lib/settle";
 
@@ -93,7 +93,7 @@ export type B2BSentence = { id: string; text: string; source: string | null };
 export const b2b = {
   app: "Build2Buzz",
   repo: "sample-notes-app",
-  task: "Release post",
+  task: "LinkedIn post",
   panes: { repo: "From the repo", demo: "Seen in the demo", draft: "Draft" },
   tabs: { repo: "Repo", demo: "Demo", draft: "Draft" },
   browser: "Chromium · headless",
@@ -142,29 +142,31 @@ export const b2bRun = {
 } as const;
 
 /* ------------------------------------------------------------------ Har Apparels */
+// The stages follow the real system's screens (Har-ERP-Backend: inward, cutting job card, work entries,
+// labour payments). Metres, as the system records them.
 export const har = {
-  batches: [
-    { id: "B-0417", roll: "R-2231", yd: 140 },
-    { id: "B-0418", roll: "R-2232", yd: 120 },
-    { id: "B-0419", roll: "R-2240", yd: 160 },
+  lots: [
+    { id: "L-0417", roll: "R-2231", m: 142.5 },
+    { id: "L-0418", roll: "R-2232", m: 118.75 },
+    { id: "L-0419", roll: "R-2240", m: 161.2 },
   ],
   stages: [
-    { key: "roll", label: "Roll", role: "Supervisor", act: "Log roll issue", at: "at roll issue" },
-    { key: "cutting", label: "Cutting", role: "Cutting master", act: "Log cut", at: "at cutting" },
-    { key: "sewing", label: "Sewing", role: "Floor worker", act: "Log sewing", at: "at sewing" },
-    { key: "qc", label: "Final QC", role: "Supervisor", act: "Log final QC", at: "at final QC" },
+    { key: "inward", label: "Inward", screen: "Fabric challan", act: "Log inward", at: "at inward" },
+    { key: "cutting", label: "Cutting", screen: "Cutting job card", act: "Log job card", at: "at cutting" },
+    { key: "production", label: "Production", screen: "Work entries", act: "Log work entry", at: "in production" },
+    { key: "payments", label: "Payments", screen: "Labour payments", act: "Log payment", at: "at payments" },
   ],
-  batchTitle: (id: string) => `Batch ${id} · sample`,
-  rollLine: (roll: string, yd: number) => `Roll ${roll} · ${yd} yd · sample`,
-  role: "Role",
+  lotTitle: (id: string) => `Lot ${id} · sample`,
+  rollLine: (roll: string, m: number) => `Roll ${roll} · ${m} m · sample`,
+  screen: "Screen",
   flags: { done: "Done", now: "Now", next: "Next" },
 } as const;
 
 export const harRun = {
   log: "Log next stage",
-  fresh: "New sample batch",
-  live: (id: string, at: string) => `Batch ${id} ${at}.`,
-  end: (id: string) => `Batch ${id} is already at final QC. Start a new sample batch.`,
+  fresh: "New sample lot",
+  live: (id: string, at: string) => `Lot ${id} ${at}.`,
+  end: (id: string) => `Lot ${id} is already at payments. Start a new sample lot.`,
   nextUp: "Next to log",
   allLogged: "Every stage is logged.",
 } as const;
@@ -189,8 +191,8 @@ export const qc = {
   itemsCount: (n: number) => `${n} item${n === 1 ? "" : "s"}`,
   steps: [
     { key: "placed", status: "Placed", phrase: "placed", actor: 0, act: "Placed the order" },
-    { key: "store", status: "At store", phrase: "at store", actor: 1, act: "Confirmed and packed" },
-    { key: "rider", status: "With rider", phrase: "with rider", actor: 2, act: "Picked it up" },
+    { key: "store", status: "At store", phrase: "at store", actor: 1, act: "Ready for delivery" },
+    { key: "rider", status: "With rider", phrase: "with rider", actor: 2, act: "Accepted and picked up" },
     { key: "delivered", status: "Delivered", phrase: "delivered", actor: 2, act: "Confirmed delivery" },
   ],
   sees: "Sees",
@@ -208,9 +210,7 @@ export const qcActs = (r: number) => qc.steps.map((s, i) => (s.actor === r ? i :
 
 export const qcRun = {
   advance: "Advance the order",
-  repeat: "Repeat last step",
   fresh: "New sample order",
   live: (id: string, phrase: string) => `Order ${id}: ${phrase}.`,
-  repeated: (phrase: string) => `Already ${phrase}. Nothing changed.`,
   end: (id: string) => `Order ${id} is already delivered. Nothing changed.`,
 } as const;

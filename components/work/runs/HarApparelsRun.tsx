@@ -10,15 +10,15 @@ import { HarApparelsScreen } from "../screens/HarApparelsScreen";
 import { useLive } from "./useLive";
 
 /**
- * Har Apparels Sample Run: log the batch through its stages on the redrawn floor screen, or start a new
- * sample batch. One stage per press; the result is announced.
+ * Har Apparels Sample Run: log the lot through its stages on the redrawn app screen, or start a new
+ * sample lot. One stage per press; the result is announced.
  */
 export function HarApparelsRun({ project }: { project: Project }) {
   const n = project.states.length;
-  const [batch, setBatch] = useState(0);
+  const [lot, setLot] = useState(0);
   const [stage, setStage] = useState(0);
-  const [live, say, said] = useLive(harRun.live(har.batches[0].id, har.stages[0].at));
-  const b = har.batches[batch];
+  const [live, say, said] = useLive(harRun.live(har.lots[0].id, har.stages[0].at));
+  const b = har.lots[lot];
   const atEnd = stage >= n - 1;
 
   const log = () => {
@@ -28,10 +28,10 @@ export function HarApparelsRun({ project }: { project: Project }) {
     say(harRun.live(b.id, har.stages[next].at));
   };
   const fresh = () => {
-    const nb = (batch + 1) % har.batches.length;
-    setBatch(nb);
+    const nl = (lot + 1) % har.lots.length;
+    setLot(nl);
     setStage(0);
-    say(harRun.live(har.batches[nb].id, har.stages[0].at));
+    say(harRun.live(har.lots[nl].id, har.stages[0].at));
   };
 
   return (
@@ -48,7 +48,7 @@ export function HarApparelsRun({ project }: { project: Project }) {
         <div className="work-state work-run__stage" data-state={stage}>
           <div className="work-devbox">
             <DeviceFrame kind={project.frame} product={project.name} label={ui.deviceAt(project.name, said)} className={`work-device--${project.slug}`}>
-              <HarApparelsScreen project={project} batch={batch} />
+              <HarApparelsScreen project={project} lot={lot} />
             </DeviceFrame>
             <DoneStamp word={project.endWord} active={atEnd} size="s" className="work-stamp" />
           </div>
