@@ -4,15 +4,15 @@ import { home, projects } from "@/lib/site";
 import { ProjectPoster } from "./ProjectPoster";
 
 /**
- * Home sections 2–4 (spec §4.1): the Ink intro that picks up from the Baseline flood, one full-screen poster
- * (the first build, which shares the hero's settle-up idea), then the other builds as short linked rows on
- * the same Ink, ending with the way into /work, where all four play in full. Default export, no props.
+ * Home, after what we take on: a Paper intro (a break between the Ink services and the Ink poster), one
+ * full-screen poster (the first build, which shares the hero's settle-up idea), then the other builds as short
+ * linked rows on Ink, ending with the way into /work, where all four play in full. Default export, no props.
  */
 export default function Lineup() {
   const [featured, ...rest] = projects;
   return (
     <>
-      <Section ground="ink" id="work" labelledBy="lineup-title" className="work-intro">
+      <Section ground="paper" id="work" labelledBy="lineup-title" className="work-intro">
         <div className="grid7 work-intro__grid">
           <h2 id="lineup-title" className="t-statement t-statement--strong work-intro__title">{home.lineupTitle}</h2>
           <p className="t-body work-intro__lead">{home.lineupStatement}</p>

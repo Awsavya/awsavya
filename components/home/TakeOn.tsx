@@ -4,12 +4,13 @@ import { Section } from "@/components/chrome/Section";
 import { home, projectBySlug, services, servicesPage } from "@/lib/site";
 
 /**
- * Home §6. Four full-width rows, one per service, each a single link. The name WIDENs and draws its bar on
- * hover, focus or press; nothing animates on entry. Proof is plain text inside the row (no nested links).
+ * Home, straight after the hero: four full-width rows, one per service, each a single link. Ink, because the
+ * hero's Baseline flood runs into it. The name WIDENs and draws its bar on hover, focus or press; nothing
+ * animates on entry. Proof is plain text inside the row (no nested links), and the builds follow as that proof.
  */
 export default function TakeOn() {
   return (
-    <Section ground="paper" id="services" labelledBy="home-take-title" className="home-take">
+    <Section ground="ink" id="services" labelledBy="home-take-title" className="home-take">
       <div className="grid7">
         <h2 id="home-take-title" className="t-display home-take__title">{home.takeOnTitle}</h2>
       </div>

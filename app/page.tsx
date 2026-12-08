@@ -24,7 +24,8 @@ const website = {
   publisher: { "@id": `${site.url}#organization` },
 };
 
-// Home (§4.1): the Settle up hero and its Baseline flood, the Lineup, what we take on, V × Y, the close row.
+// Home (§4.1): the Settle up hero and its Baseline flood, what we take on (Ink, so the flood runs into it),
+// the Lineup, V × Y, the close row.
 // The H1 and lede are server-rendered and never animate, so the LCP is never held back by the hero's JS.
 export default function Home() {
   return (
@@ -41,8 +42,9 @@ export default function Home() {
         </div>
         <SettleHero />
       </Section>
-      <Lineup />
+      {/* What we do, then the builds that prove it: a visitor checks "can they do my kind of thing" first. */}
       <TakeOn />
+      <Lineup />
       <VYTeaser />
       <CloseRow ground="paper" />
       {/* Last, so the first Section stays the page's first child. */}

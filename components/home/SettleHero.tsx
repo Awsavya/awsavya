@@ -14,7 +14,7 @@ import { SPRING, bindPointer, makeBody, stepBodies, type Body, type PointerHooks
 
 // The home hero (§5.1, §5.2). AWSAVYA as seven thrown letters, tangled in sample IOU threads. Settle up runs
 // lib/settle.ts live, cuts the threads down to a few transfers, lands the letters on one Ink baseline, and that
-// baseline floods into the Lineup. The band is decoration (aria-hidden); the H1, the button, the live region and
+// baseline floods into the Ink services section below. The band is decoration (aria-hidden); the H1, the button, the live region and
 // the sr-only table carry the meaning. Motion Off: letters set, threads and transfers crossfade, no physics.
 
 const WORD = ["A", "W", "S", "A", "V", "Y", "A"] as const;
