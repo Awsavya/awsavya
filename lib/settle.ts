@@ -1,4 +1,4 @@
-// Pure settle-up maths shared by the hero and the TripSplit sample. Erasable TypeScript only,
+// Pure settle-up maths for the TripSplit sample, and the seeded random the done stamp, the 404 and V × Y use. Erasable TypeScript only,
 // so `node --experimental-strip-types` can run it directly (see settle.test.mjs).
 export type Iou = readonly [from: number, to: number, amount: number];     // from owes to
 export type Transfer = { from: number; to: number; amount: number };       // from pays to

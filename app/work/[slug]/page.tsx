@@ -101,7 +101,7 @@ export default async function ProjectDetail({ params }: Props) {
 
       <Section ground="paper" className="work-next" labelledBy="next-title">
         <h2 id="next-title" className="t-label fg-2 work-next__label">{work.next}</h2>
-        <DeliverLink href={`/work/${next.slug}`} className="work-name-link work-next__link">
+        <DeliverLink href={`/work/${next.slug}`} className="work-name-link work-next__link" morph>
           <FitText as="span" lines={next.name} size="l" morph={next.slug} morphAfterMount />
           <span className="t-label work-next__end"><span>{next.endWord}</span></span>
         </DeliverLink>

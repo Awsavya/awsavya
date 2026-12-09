@@ -126,6 +126,7 @@ html[data-motion="off"] .widen{ --wdth: 100 !important; }
   text-decoration: none; transform: translateY(calc(-100% - 24px));
 }
 .skip-link:focus{ transform: none; }
+html[data-theme="dark"] .skip-link{ background: var(--paper); color: var(--ink); --focus: var(--ink); }
 
 /* ------------------------------------------------------------------ header: sticky, never hides, takes the ground under it */
 .hdr{
@@ -138,6 +139,11 @@ html[data-motion="off"] .widen{ --wdth: 100 !important; }
 html[data-header-ground="silver"] .hdr{ --hdr-bg: var(--silver); --hdr-fg: var(--ink); --hdr-hair: var(--alloy); }
 html[data-header-ground="ink"] .hdr{ --hdr-bg: var(--ink); --hdr-fg: var(--paper); --hdr-hair: var(--ink-rule); --line: var(--mist); --focus: var(--stamp-lift); --btn-bg: var(--paper); --btn-fg: var(--ink); }
 html[data-header-ground="stamp"] .hdr{ --hdr-bg: var(--stamp); --hdr-fg: var(--paper); --hdr-hair: rgb(245 244 248 / .4); --line: var(--paper); --focus: var(--paper); --btn-bg: var(--paper); --btn-fg: var(--stamp); }
+/* Dark theme: the same grounds turned over (globals.css). */
+html[data-theme="dark"] .hdr{ --hdr-bg: var(--ink); --hdr-fg: var(--paper); --hdr-hair: var(--ink-rule); --line: var(--mist); --focus: var(--paper); --btn-bg: var(--paper); --btn-fg: var(--ink); }
+html[data-theme="dark"][data-header-ground="silver"] .hdr{ --hdr-bg: var(--ink-2); --hdr-hair: var(--ink-alloy); }
+html[data-theme="dark"][data-header-ground="ink"] .hdr{ --hdr-bg: var(--night); }
+html[data-theme="dark"][data-header-ground="stamp"] .hdr{ --hdr-bg: var(--paper); --hdr-fg: var(--ink); --hdr-hair: rgb(21 19 28 / .4); --line: var(--ink); --focus: var(--ink); --btn-bg: var(--ink); --btn-fg: var(--paper); }
 .hdr ::selection{ background: var(--hdr-fg); color: var(--hdr-bg); }
 
 .hdr__wrap, .menu__top > .wrap{ height: 100%; }
@@ -159,12 +165,43 @@ html[data-header-ground="stamp"] .hdr{ --hdr-bg: var(--stamp); --hdr-fg: var(--p
 .hdr .btn{ min-height: 44px; }
 @media (pointer: coarse){ .hdr .btn{ min-height: 48px; } }
 .hdr .hdr__menu{ min-width: 48px; min-height: 48px; padding-inline: var(--s-3); }
+/* Theme button (ThemeButton.tsx): the pixel disc, 21px like the logo, set on whole pixels in its tap square. Hover,
+   focus and press draw a bar under it, as on the nav links. Without JS it can't switch, so it isn't shown. */
+.hdr__theme{
+  --tap: 44px; position: relative; flex: none; width: var(--tap); height: var(--tap); padding: 0;
+  border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+@media (pointer: coarse){ .hdr__theme{ --tap: 48px; } }
+.hdr__theme svg{ position: absolute; left: calc(50% - 11px); top: calc(50% - 11px); width: 21px; height: 21px; fill: currentColor; }
+.hdr__theme::after{
+  content: ""; position: absolute; left: calc(50% - 11px); top: calc(50% + 14px); width: 21px; height: 2px;
+  background: currentColor; transform: scaleX(0); transform-origin: left center;
+  transition: transform var(--d-2) var(--ease-drive);
+}
+@media (hover: hover){ .hdr__theme:hover::after{ transform: scaleX(1); } }
+.hdr__theme:is(:focus-visible, :active)::after{ transform: scaleX(1); }
+html:not([data-js]) .hdr__theme{ display: none; }
 @media (max-width: 639px){ .hdr__cta{ display: none; } }
 @media (min-width: 1024px){
   .hdr__nav{ display: block; }
   .hdr__actions{ grid-column: y / end; }
   .hdr__menu{ display: none; }
 }
+/* Over the home hero (components/home/GiantHero.tsx) the giant word flies up into the header and lands on its logo.
+   ::before draws the header's ground and hairline, brought in by --giant-bar as the page moves under them, and the
+   logo waits for the word (data-giant-logo). :has() so the first paint is right; no-JS and a failed boot keep the
+   plain header. ::before sits 1px lower so its hairline lands on the header's own. */
+html[data-js]:not([data-js-failed]):has(.home-giant) .hdr{ background-color: transparent; border-bottom-color: transparent; }
+html[data-js]:not([data-js-failed]):has(.home-giant) .hdr::before{
+  content: ""; position: absolute; inset: 0 0 -1px; z-index: -1; pointer-events: none;
+  background: var(--hdr-bg); border-bottom: 1px solid var(--hdr-hair); opacity: var(--giant-bar, 0);
+  transition: background-color var(--d-1) linear, border-color var(--d-1) linear;
+}
+html[data-js]:not([data-js-failed]):has(.home-giant):not([data-giant-logo]) .hdr__logo{ opacity: 0; }
+html[data-js]:not([data-js-failed]):has(.home-giant) .hdr__mark:focus-visible .hdr__logo{ opacity: 1; }
+/* Still mode switches them at a scroll threshold, so they fade; the canvas moves them itself, frame by frame. */
+html[data-js]:not([data-js-failed])[data-giant="still"]:has(.home-giant) .hdr::before{ transition: opacity var(--d-2) var(--ease-drive), background-color var(--d-1) linear, border-color var(--d-1) linear; }
+html[data-js]:not([data-js-failed])[data-giant="still"]:has(.home-giant) .hdr__logo{ transition: opacity var(--d-2) var(--ease-drive); }
 
 /* ------------------------------------------------------------------ mobile menu: native modal dialog, Ink */
 .menu{
@@ -253,6 +290,8 @@ html[data-js][data-motion="off"]:not([data-js-failed]) .ftr-done:not([data-drawn
   text-transform: uppercase; white-space: nowrap; color: var(--stamp-fg, var(--paper));
 }
 [data-ground="ink"] .stamp, [data-ground="stamp"] .stamp{ --stamp-bg: var(--paper); --stamp-fg: var(--ink); }
+html[data-theme="dark"] .stamp{ --stamp-bg: var(--paper); --stamp-fg: var(--ink); }
+html[data-theme="dark"] [data-ground="stamp"] .stamp{ --stamp-bg: var(--ink); --stamp-fg: var(--paper); }
 .stamp--s{ font-size: var(--stamp-s); }
 .stamp__bar{ position: absolute; inset: 0; background: var(--stamp-bg, var(--stamp)); transform-origin: left center; }
 .stamp__word{ position: relative; display: inline-block; }
@@ -262,30 +301,73 @@ html[data-js][data-motion="off"]:not([data-js-failed]) .ftr-done:not([data-drawn
 /* ------------------------------------------------------------------ boot: pre-hide only what asks for it, never on failure */
 html[data-js][data-motion="on"]:not([data-js-failed]) [data-arrive]:not([data-arrived]){ visibility: hidden; }
 
-/* ------------------------------------------------------------------ DELIVER: page transitions (React <ViewTransition>) */
-html{ --vt-x: 0px; --vt-y: 0px; --vt-w: 100vw; --vt-h: 0px; }
+/* ------------------------------------------------------------------ DELIVER: page transitions (React <ViewTransition>)
+   0.72s. The clicked link's foot turns into a line in the link's own colour that runs out to both screen edges, then
+   splits: its halves part, up to the header and down to the foot of the screen, and the new page opens between them
+   while the old page dims under it. --vt-x/w/y/ink come from DeliverLink. React keeps the root out of the transition (the live page shows under the layers), so what sits
+   outside the page has its own layer: the footer holds its place and dims (its group jumps to its new place only at
+   the end), and so does the hero's pixel canvas. Back/forward and Motion Off crossfade in 0.18s. */
+html{ --vt-x: 0px; --vt-y: 0px; --vt-w: 100vw; --vt-ink: currentColor; }
 ::view-transition{ pointer-events: none; }
 ::view-transition-old(root), ::view-transition-new(root){ animation: none; }
 ::view-transition-group(site-header){ animation: none; z-index: 100; }
 ::view-transition-old(site-header){ display: none; }
 ::view-transition-new(site-header){ animation: none; }
+/* The header's layer is live, so it takes its new colours at once: a 0.18s fade (leaving the home hero, where the bar
+   is clear) would show the pages under it through the header. */
+html:active-view-transition :is(.hdr, .hdr *), html:active-view-transition .hdr::before{ transition: none !important; }
 ::view-transition-group(site-menu){ animation: none; z-index: 1; }
-::view-transition-old(site-menu){ animation: vt-hold var(--d-3) linear both; }
+::view-transition-old(site-menu){ animation: vt-hold var(--d-4) linear both; }
 ::view-transition-group(.deliver-out){ z-index: 1; }
-::view-transition-group(.deliver-in){ z-index: 2; animation: none; }
-::view-transition-old(.deliver-out){ animation: vt-hold var(--d-3) linear both; }
-::view-transition-new(.deliver-in){ animation: deliver-in var(--d-3) var(--ease-drive) both; }
-::view-transition-group(.deliver-title){ z-index: 3; animation-duration: var(--d-3); animation-timing-function: var(--ease-drive); }
+::view-transition-group(giant-px){ animation: none; z-index: 2; }
+::view-transition-group(.deliver-in){ z-index: 3; animation: none; }
+::view-transition-image-pair(.deliver-in){ background: var(--vt-ink); animation: deliver-in var(--d-4) var(--ease-drive) both; }
+::view-transition-new(.deliver-in){ animation: deliver-open var(--d-4) var(--ease-drive) both; }
+::view-transition-old(.deliver-out){ animation: deliver-out var(--d-4) var(--ease-drive) both; }
+::view-transition-group(site-footer){ z-index: 1; animation-duration: var(--d-4); animation-timing-function: steps(1, start); }
+::view-transition-old(giant-px), ::view-transition-old(site-footer){ animation: vt-fade var(--d-1) linear both reverse; }
+::view-transition-new(giant-px), ::view-transition-new(site-footer){ animation: vt-fade var(--d-1) linear both; }
+html:active-view-transition-type(deliver)::view-transition-group(site-footer){ animation-timing-function: steps(1, end); }
+html:active-view-transition-type(deliver)::view-transition-old(giant-px),
+html:active-view-transition-type(deliver)::view-transition-old(site-footer){ animation: deliver-out var(--d-4) var(--ease-drive) both; }
+html:active-view-transition-type(deliver)::view-transition-new(giant-px),
+html:active-view-transition-type(deliver)::view-transition-new(site-footer){ animation: vt-gone var(--d-4) linear both; }
+::view-transition-group(.deliver-title){ z-index: 4; animation-duration: var(--d-4); animation-timing-function: var(--ease-drive); }
+/* Theme switch (lib/theme.ts). Pressed on a control, the new theme spreads from it in a pixel wave (lib/wave.ts):
+   html[data-theme-wave] is set while it runs, so the named layers drop their names and the whole screen is the root
+   picture, whose new image the wave clips. With Motion Off the whole screen crossfades in 0.36s and nothing moves.
+   Colour transitions are held off either way, so the new state is captured in its final colours rather than at the
+   start of a fade; the wave holds them from the theme change on ("swap"), sparing its old picture a restyle of the page. */
+html[data-theme-wave] :is(.hdr, .ftr, .home-giant__px, .menu){ view-transition-name: none !important; }
+/* While a view transition runs the page takes no pointer, so the pressed button would drop its hover bar until the
+   wave ends; it keeps it while focused. */
+@media (hover: hover){ html[data-theme-wave] .hdr__theme:focus::after{ transform: scaleX(1); } }
+html[data-theme-wave="swap"] *, html[data-theme-wave="swap"] *::before, html[data-theme-wave="swap"] *::after{ transition: none !important; }
+html:active-view-transition-type(theme)::view-transition-group(*){ animation: none; }
+html:active-view-transition-type(theme)::view-transition-old(*){ display: block; animation: vt-fade var(--d-2) linear both reverse; }
+html:active-view-transition-type(theme)::view-transition-new(*){ animation: vt-fade var(--d-2) linear both; }
+html:active-view-transition-type(theme) *, html:active-view-transition-type(theme) *::before,
+html:active-view-transition-type(theme) *::after{ transition: none !important; }
 /* Motion Off backstop: no group ever travels or scales (the * kill switch cannot reach these pseudo-elements). */
 html[data-motion="off"]::view-transition-group(*){ animation: none !important; }
 ::view-transition-old(.quick-out){ animation: vt-fade var(--d-1) linear both reverse; }
 ::view-transition-new(.quick-in){ animation: vt-fade var(--d-1) linear both; }
 @keyframes vt-hold{ from, to{ opacity: 1; } }
 @keyframes vt-fade{ from{ opacity: 0; } to{ opacity: 1; } }
-@keyframes deliver-in{ /* leg 1: the clicked row widens to the screen edges; leg 2: it drops to fill */
-  0%  { clip-path: inset(var(--vt-y) calc(100% - var(--vt-x) - var(--vt-w)) calc(100% - var(--vt-y) - var(--vt-h)) var(--vt-x)); }
-  34% { clip-path: inset(var(--vt-y) 0 calc(100% - var(--vt-y) - var(--vt-h)) 0); }
-  100%{ clip-path: inset(0); }
+@keyframes vt-gone{ from, to{ opacity: 0; } }
+@keyframes deliver-out{ to{ filter: brightness(.84); } }
+/* In the page's own box: its top is the header's foot, so the foot of the screen is 100vh minus the header. The
+   image-pair's colour shows wherever the page doesn't cover it: the line, then the line's two halves. They end 2px
+   past the top and the foot of the screen, so neither is left standing. */
+@keyframes deliver-in{
+  0%  { clip-path: inset(var(--vt-y) calc(100% - var(--vt-x) - var(--vt-w)) calc(100% - var(--vt-y) - 2px) var(--vt-x)); }
+  30% { clip-path: inset(var(--vt-y) 0 calc(100% - var(--vt-y) - 2px) 0); }
+  100%{ clip-path: inset(-2px 0 calc(100% - 100vh + var(--header-h) - 2px) 0); }
+}
+/* The page opens from the middle of the line and stays 1px, then 2px, inside it at both edges: the parting halves. */
+@keyframes deliver-open{
+  0%, 30%{ clip-path: inset(calc(var(--vt-y) + 1px) 0 calc(100% - var(--vt-y) - 1px) 0); }
+  100%{ clip-path: inset(0 0 calc(100% - 100vh + var(--header-h)) 0); }
 }
 
 /* ------------------------------------------------------------------ Lenis (package CSS not imported) */

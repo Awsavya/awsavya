@@ -7,6 +7,7 @@
   --paper:#F5F4F8; --sheet:#FCFBFE; --silver:#DEDCE5; --rule:#C9C6D2; --alloy:#A9A5B5; --graphite:#57536A;
   --ink:#15131C; --ink-2:#24212E; --ink-rule:#36323F; --mist:#A19DAD;
   --stamp:#15131C; --stamp-press:#24212E; --stamp-lift:#F5F4F8; /* no purple (owner decision): the accent is ink, off-white on dark */ --fault:#B3261E; --fault-lift:#FF8A80;
+  --night:#0C0B10; --ink-alloy:#4A4657; /* dark theme only: Ink sections sink to Night; hairlines on Ink 2 */
   --font-sans: var(--font-archivo), Arial, sans-serif; --font-data: var(--font-martian), ui-monospace, monospace;
   --t-display: clamp(2.25rem, 1.2rem + 3.6vw, 5rem); --t-statement: clamp(1.375rem, .95rem + 1.75vw, 2.625rem);
   --t-body: clamp(1.0625rem, 1rem + .25vw, 1.25rem); --t-small: .9375rem;
@@ -57,6 +58,22 @@ h1[tabindex="-1"]:focus{ outline: none; }
 /* Selection: never violet. */
 ::selection{ background: var(--ink); color: var(--paper); }
 [data-ground="ink"] ::selection{ background: var(--paper); color: var(--ink); }
+
+/* Dark theme: html[data-theme="dark"], from the device or the footer/menu Theme switch (lib/theme.ts), set by the
+   head script before first paint. The same palette with the grounds turned over: Paper becomes Ink, Silver the
+   lifted Ink 2, Ink sections sink to Night so they still stand apart, and the Stamp accent turns off-white.
+   Drawn devices keep their light screens, as a real phone would (work.css). */
+html{ color-scheme: light; }
+html[data-theme="dark"]{
+  color-scheme: dark; background: var(--ink); color: var(--paper);
+  --stamp: var(--paper); --stamp-press: var(--silver); --stamp-lift: var(--paper);
+}
+html[data-theme="dark"] [data-ground="paper"]{ --bg:var(--ink); --fg:var(--paper); --fg-2:var(--mist); --hair:var(--ink-rule); --line:var(--mist); --accent:var(--paper); --focus:var(--paper); --btn-bg:var(--paper); --btn-fg:var(--ink); }
+html[data-theme="dark"] [data-ground="silver"]{ --bg:var(--ink-2); --fg:var(--paper); --fg-2:var(--mist); --hair:var(--ink-alloy); --line:var(--mist); --accent:var(--paper); --focus:var(--paper); --btn-bg:var(--paper); --btn-fg:var(--ink); }
+html[data-theme="dark"] [data-ground="ink"]{ --bg:var(--night); --fg:var(--paper); --fg-2:var(--mist); --hair:var(--ink-rule); --line:var(--mist); --accent:var(--paper); --focus:var(--paper); --btn-bg:var(--paper); --btn-fg:var(--ink); }
+html[data-theme="dark"] [data-ground="stamp"]{ --bg:var(--paper); --fg:var(--ink); --fg-2:var(--ink); --hair:rgb(21 19 28 / .4); --line:var(--ink); --accent:var(--ink); --focus:var(--ink); --btn-bg:var(--ink); --btn-fg:var(--paper); }
+html[data-theme="dark"] ::selection{ background: var(--paper); color: var(--ink); }
+html[data-theme="dark"] [data-ground="stamp"] ::selection{ background: var(--ink); color: var(--paper); }
 
 /* Forced colours: native radios and checkboxes are invisible here, so the checked face takes the system highlight.
    :root lifts these above the unit rules that load later. */

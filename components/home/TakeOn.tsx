@@ -4,9 +4,9 @@ import { Section } from "@/components/chrome/Section";
 import { home, projectBySlug, services, servicesPage } from "@/lib/site";
 
 /**
- * Home, straight after the hero: four full-width rows, one per service, each a single link. Ink, because the
- * hero's Baseline flood runs into it. The name WIDENs and draws its bar on hover, focus or press; nothing
- * animates on entry. Proof is plain text inside the row (no nested links), and the builds follow as that proof.
+ * Home, straight after the hero: four full-width rows on Ink, one per service, each a single link. The name
+ * WIDENs and draws its bar on hover, focus or press; nothing animates on entry. Proof is plain text inside the
+ * row (no nested links), and the builds follow as that proof.
  */
 export default function TakeOn() {
   return (

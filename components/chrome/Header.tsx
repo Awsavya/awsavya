@@ -5,6 +5,7 @@ import { cta, nav, site } from "@/lib/site";
 import { BarLink } from "./Bar";
 import { DeliverLink } from "./DeliverLink";
 import { Logo } from "./Logo";
+import { ThemeButton } from "./ThemeButton";
 
 export const isCurrent = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -26,6 +27,7 @@ export function Header() {
             </ul>
           </nav>
           <div className="hdr__actions">
+            <ThemeButton />
             {/* On /contact the page is the brief: no self-link repeating the H1. */}
             {!isCurrent(pathname, cta.href) && <BarLink href={cta.href} className="hdr__cta">{cta.label}</BarLink>}
             <button

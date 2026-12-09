@@ -30,7 +30,11 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#F5F4F8" };
+// The browser bar takes the page's ground in each theme (--paper / --ink); lib/theme.ts rewrites both for a stored pick.
+export const viewport: Viewport = {
+  width: "device-width", initialScale: 1,
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#F5F4F8" }, { media: "(prefers-color-scheme: dark)", color: "#15131C" }],
+};
 
 // Built only from lib/site.ts, so it never claims more than the pages do.
 const organization = {

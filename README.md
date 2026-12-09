@@ -17,14 +17,14 @@ Pages: `/`, `/work`, `/work/[slug]` (four builds), `/services`, `/services/[slug
 |---|---|
 | `npm run typecheck` | TypeScript, no emit |
 | `npm run lint` | ESLint (Next core-web-vitals + TypeScript) |
-| `npm test` | `lib/settle.ts` maths: the hero seeds, the TripSplit sample, balance invariants (`node --experimental-strip-types --test`) |
+| `npm test` | `lib/settle.ts` maths: the hero seeds, the TripSplit sample, balance invariants. `lib/giant.ts`: the home hero's scroll path, widths, push and springs (`node --experimental-strip-types --test`) |
 | `npm run check:rules` | House rules in `app/`, `components/`, `lib/`: banned imports, eases, durations, words, styles (`scripts/check-rules.mjs`) |
 | `npm run build` | Production build; check route sizes in the output |
 
 ## Stack
 
 - **Next.js 16.4.6** App Router, **React 19.3** (`<ViewTransition>` page transitions, no config).
-- **GSAP 3.15** core + **CustomEase** (two house curves). **ScrollTrigger** is imported only by the home hero.
+- **GSAP 3.15** core + **CustomEase** (two house curves).
 - **Lenis 1.3** smooth wheel scrolling on fine pointers with motion on. Its package CSS is not imported; the four rules it needs are in `app/styles/chrome.css`.
 - Fonts via `next/font/google` only: **Archivo** variable (wdth 62–125, wght 100–900) for every word, **Martian Mono** variable for live data only. About 126 KB in total.
 - No 3D or animation-library dependencies beyond GSAP and Lenis; `check:rules` bans importing `three`, `@react-three/*` and `motion/react`.
@@ -32,9 +32,9 @@ Pages: `/`, `/work`, `/work/[slug]` (four builds), `/services`, `/services/[slug
 ## Where things live
 
 - `lib/site.ts`: every visible string and all content data, including the privacy policy. Product facts come only from the classic site's `lib/site.ts` and `lib/project-studies.ts` (tag `classic-site-final`), in modest wording.
-- `app/globals.css`: reset, `:root` tokens, `[data-ground]` maps, focus, selection, the Motion Off rule. `app/styles/chrome.css`: shared classes. `home.css`, `work.css`, `pages.css`: unit styles (`home-`, `work-`, `pg-` prefixes).
-- `components/chrome/*`: header, menu, footer, motion toggle, page transition, fitted type, DONE stamp, bar buttons and links, close row.
-- `lib/motion.ts` (Motion preference), `lib/ease.ts` (curves, durations, `useMotionScope`), `lib/fit.ts` (measured poster fitting), `lib/settle.ts` (settle-up maths).
+- `app/globals.css`: reset, `:root` tokens, `[data-ground]` maps (light and dark), focus, selection, the Motion Off rule. `app/styles/chrome.css`: shared classes. `home.css`, `work.css`, `pages.css`: unit styles (`home-`, `work-`, `pg-` prefixes).
+- `components/chrome/*`: header, menu, footer, motion and theme toggles, page transition, fitted type, DONE stamp, bar buttons and links, close row.
+- `lib/motion.ts` (Motion preference), `lib/theme.ts` (Theme preference), `lib/ease.ts` (curves, durations, `useMotionScope`), `lib/fit.ts` (measured poster fitting), `lib/settle.ts` (settle-up maths), `lib/giant.ts` (the home hero's giant pixel logo).
 
 ## Motion rules
 
@@ -42,7 +42,13 @@ Pages: `/`, `/work`, `/work/[slug]` (four builds), `/services`, `/services/[slug
 - **Motion Off** (`html[data-motion="off"]`): opacity fades (0.18s) and colour changes only. Nothing moves, no physics, no scroll scrubs or pins, no floods, no smooth scrolling. Every end state and all content stay visible.
 - Two curves only: **SETTLE** `cubic-bezier(.2,.9,.25,1.12)` for arriving, **DRIVE** `cubic-bezier(.66,0,.12,1)` for travelling (GSAP names `"settle"` / `"drive"`). Five durations only: 0.18, 0.36, 0.54, 0.72, 1.08s.
 - Every animated component runs its setup through `useMotionScope(ref, off => …)`, which reverts and re-runs when the toggle changes.
-- Page transitions (**DELIVER**): every internal link is a `DeliverLink`. The destination floods out of the clicked row in 0.54s; project names morph into the next page's H1. Back/forward and Motion Off use a 0.18s crossfade. Browsers without View Transitions navigate instantly.
+- Page transitions (**DELIVER**, 0.72s): every internal link is a `DeliverLink`. The clicked link's foot becomes a line in the link's own colour that runs out to both screen edges and splits; the new page opens between the two halves while the old page dims. A click on a project name also flies the name into the next page's H1 (`DeliverLink morph`). Arriving home, the giant logo rises once the page has opened. Back/forward and Motion Off use a 0.18s crossfade. Browsers without View Transitions navigate instantly.
+
+## Theme
+
+- **Follows the device by default.** The header's theme button (a pixel half-disc next to Start a brief) flips Light and Dark in one press; the **Theme: Auto | Light | Dark** switch in the footer and the menu also offers Auto. A Light or Dark choice is remembered per browser (`localStorage["awsavya-theme"]`; Auto clears it), restored before first paint by the head script. Switching spreads the new theme from the control pressed in a pixel wave of 24px cells (0.54s, `lib/wave.ts`); with Motion Off the whole screen crossfades in 0.36s instead.
+- Dark is `html[data-theme="dark"]` in `app/globals.css`. Each ground keeps its role with dark values: Paper becomes Ink, Silver becomes Ink 2, Ink sinks to Night, and the stamp turns paper. A section built only from the ground tokens (`--bg`, `--fg`, `--fg-2`, `--hair`, `--line`, `--accent`, `--focus`, `--btn-bg`, `--btn-fg`) needs no dark rules of its own.
+- The sample app screens inside the drawn devices stay light in both themes, as a real phone's would.
 
 ## Poster fitting
 
@@ -88,7 +94,7 @@ The favicons (`app/icon.png`, `app/apple-icon.png`, `public/favicon*.png`, `publ
 - `app/layout.tsx` adds Organization structured data built only from `lib/site.ts`. `app/privacy/page.tsx` adds a breadcrumb.
 - `app/opengraph-image.tsx` draws the share card for every route.
 - `next.config.ts` sends security headers (HSTS, frame, referrer, permissions), redirects `awsavya.in` to `www.awsavya.in`, and redirects old URLs (`/animated/*` and the previous service slugs).
-- The privacy policy (`privacy` in `lib/site.ts`) describes exactly what the site does today: the brief form's fields, browser-to-Web3Forms delivery to the Gmail inbox and the one `localStorage` key. Update it when any of those change.
+- The privacy policy (`privacy` in `lib/site.ts`) describes exactly what the site does today: the brief form's fields, browser-to-Web3Forms delivery to the Gmail inbox and what is kept in the browser (the Motion and Theme choices in `localStorage`, an unsent brief in `sessionStorage`). Update it when any of those change.
 
 ## Deploy (Vercel)
 

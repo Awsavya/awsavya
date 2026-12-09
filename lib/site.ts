@@ -215,16 +215,8 @@ export const home = {
   // The promise leads; the lede is the definitional sentence (what we build, who we are), so it stays on the page.
   h1Lines: ["Send us the messy version.", "We’ll build the version that settles it."],
   lede: "We’re Vivek and Yash, a two-person studio. We design and build mobile apps, websites, custom software, and applied AI and automation.",
-  // Readouts are set in mixed case (screen readers say "IOUs") and uppercased in CSS. Totals are sums of the sample amounts.
-  readoutBefore: (ious: number, owed: string) => `${ious} IOUs · ${owed} owed · sample data`,
-  readoutAfter: (transfers: number, moved: string) => `${transfers} transfers · ${moved} moved · sample data`,
-  liveBefore: (ious: number) => `Tangled again: ${ious} new sample IOUs. Press Settle up.`,
-  liveAfter: (ious: number, owed: string, transfers: number, moved: string) => `Settled. ${ious} sample IOUs (${owed}) became ${transfers} transfers (${moved}).`,
-  caption: "Sample IOUs strung between our letters. Settle up runs the maths live and cuts them down to a few transfers.",
-  settle: "Settle up", settling: "Settling…", retangle: "Tangle it again",
-  hintFine: "Drag a letter", hintCoarse: "Hold a letter to drag it",
-  tableCaption: "Sample IOUs between the letters of AWSAVYA, and the transfers that settle them",
-  letterNames: ["first A", "W", "S", "second A", "V", "Y", "last A"],
+  // The hero's second link, beside Start a brief: the proof, one step away.
+  buildsLink: "See the four builds",
   lineupTitle: "Four builds. All ours.",
   lineupStatement: "No client logos yet. These are four products we designed and built ourselves, redrawn here in code with sample data.",
   lineupMore: "How each one works",
@@ -344,14 +336,18 @@ export const footer = {
   signoff: (year: number) => `Built by Vivek and Yash. © ${year} AWSAVYA.`,
   end: "End of page",
   motion: { legend: "Motion", on: "On", off: "Off", offNote: "Motion off. Everything’s already settled.", onNote: "Motion on." },
+  theme: {
+    legend: "Theme", auto: "Auto", light: "Light", dark: "Dark", toggle: "Dark theme",
+    notes: { auto: "Theme follows your device.", light: "Light theme on.", dark: "Dark theme on." },
+  },
   menuNote: "Built by Vivek and Yash.",
   privacy: "Privacy",
 } as const;
 
 // Matches what the site actually does: the brief form's fields, sent from the browser to Web3Forms and on to
-// the Gmail inbox (components/pages/BriefForm.tsx), email to hello@awsavya.in hosted at NevTan, one
-// localStorage key (the Motion choice) and one sessionStorage key (an unsent brief draft). Update this if any of
-// those change, including when briefs move off Gmail.
+// the Gmail inbox (components/pages/BriefForm.tsx), email to hello@awsavya.in hosted at NevTan, two
+// localStorage keys (the Motion and Theme choices) and one sessionStorage key (an unsent brief draft). Update this
+// if any of those change, including when briefs move off Gmail.
 export const privacy = {
   h1: "Privacy.",
   statement: "We use what you send us in a brief to reply and to scope the work. Nothing else.",
@@ -368,7 +364,7 @@ export const privacy = {
     { title: "What we collect", body: ["Only what you type into the brief form, or send us by email: your name, your email, the kind of work, how it works today and what has to work at the end.", "We don’t ask for payment details, government IDs or your location."] },
     { title: "How we use it", body: ["To reply, to scope and estimate the work, and to follow up on the conversation you started. We won’t add you to a newsletter without asking first."] },
     { title: "How it reaches us", body: ["When you press Send, your browser sends the brief over HTTPS to Web3Forms, a form-delivery service, which emails it to us. Nothing goes through our own server.", "Briefs arrive in our Gmail inbox, so Google stores them for us. Emails you write to hello@awsavya.in arrive at NevTan, our email provider, which stores them for us."] },
-    { title: "Cookies and storage", body: ["This site sets no cookies. Two things are kept in your browser, and neither is sent to us: your Motion On/Off choice, and a brief you’ve started but not sent, so it’s still there if you visit another page first. The unsent brief is cleared when you send it or close the tab."] },
+    { title: "Cookies and storage", body: ["This site sets no cookies. Three things are kept in your browser, and none of them is sent to us: your Motion On/Off choice, your Light or Dark theme choice, and a brief you’ve started but not sent, so it’s still there if you visit another page first. The unsent brief is cleared when you send it or close the tab."] },
     { title: "Logs", body: ["Like most websites, our hosting provider keeps standard access logs (time, page, browser and IP address) for security and to stop abuse. When you send a brief, Web3Forms also receives your IP address, as any website you connect to does, and uses it to stop spam."] },
     { title: "How long we keep it", body: ["Only as long as we need it to discuss your project, or while we work together. If a brief doesn’t turn into a project, we keep it only as long as it takes to reply."] },
     { title: "Your choices", body: ["You can ask for a copy of what we hold about you, ask us to correct it, ask us to delete it, or ask us to stop writing to you."] },

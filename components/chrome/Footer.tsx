@@ -2,14 +2,15 @@ import { cta, footer, nav, site } from "@/lib/site";
 import { DeliverLink } from "./DeliverLink";
 import { FooterEndMark } from "./FooterEndMark";
 import { MotionToggle } from "./MotionToggle";
+import { ThemeToggle } from "./ThemeToggle";
 
 const LETTERS = Array.from(site.name);
 
-/** Ink. Email, links, the Motion toggle, then the grid signs off: A W S A V Y A, one letter per column, and the end mark. */
+/** Ink. Email, links, the Motion and Theme toggles, then the grid signs off: A W S A V Y A, one letter per column, and the end mark. */
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="ftr" data-ground="ink">
+    <footer className="ftr" data-ground="ink" style={{ viewTransitionName: "site-footer" }}>
       <div className="wrap">
         <div className="grid7 ftr__row">
           <a className="ftr__email" href={`mailto:${site.email}`}><span className="widen" data-text={site.email}>{site.email}</span></a>
@@ -22,6 +23,7 @@ export function Footer() {
           </nav>
           <div className="ftr__meta">
             <MotionToggle />
+            <ThemeToggle />
             <p className="t-small fg-2">{footer.signoff(year)}</p>
             <nav aria-label="Legal">
               <DeliverLink href="/privacy" className="bar-link t-label">{footer.privacy}</DeliverLink>

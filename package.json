@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test lib/settle.test.mjs",
+    "test": "node --experimental-strip-types --test lib/settle.test.mjs lib/giant.test.mjs lib/wave.test.mjs",
     "check:rules": "node scripts/check-rules.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },

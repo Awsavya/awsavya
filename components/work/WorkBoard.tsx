@@ -20,7 +20,7 @@ export function WorkBoard() {
               key={p.slug} id={id} n={p.states.length} endWord={p.endWord} frame={p.frame}
               name={
                 <h2 id={id} className="work-row__name">
-                  <DeliverLink href={`/work/${p.slug}`} className="work-name-link">
+                  <DeliverLink href={`/work/${p.slug}`} className="work-name-link" morph>
                     <FitText as="span" lines={p.name} size="l" morph={p.slug} />
                   </DeliverLink>
                 </h2>

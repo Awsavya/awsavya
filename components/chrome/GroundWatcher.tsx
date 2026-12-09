@@ -7,7 +7,7 @@ const SELECTOR = "main [data-ground], footer[data-ground]";
 
 /**
  * Keeps the sticky header legible: writes html[data-header-ground] = the ground under a 1px line through
- * the header's middle. Nested grounds win over their parents (e.g. the hero's Ink baseline bar).
+ * the header's middle. Nested grounds win over their parents.
  * At the very top nothing is under that line yet, so the header takes the first section's ground.
  * Re-checks on resize, route change and the "awsavya-ground" event (runtime ground changes).
  */

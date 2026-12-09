@@ -10,6 +10,7 @@ import { DeliverLink } from "./DeliverLink";
 import { isCurrent } from "./Header";
 import { Logo } from "./Logo";
 import { MotionToggle } from "./MotionToggle";
+import { ThemeToggle } from "./ThemeToggle";
 
 const LINKS = [...nav, cta];
 
@@ -132,6 +133,7 @@ export function MobileMenu() {
           <div className="menu__meta">
             <a className="t-statement menu__email" href={`mailto:${site.email}`}><span className="widen" data-text={site.email}>{site.email}</span></a>
             <MotionToggle />
+            <ThemeToggle />
             <p className="t-small fg-2">{footer.menuNote}</p>
           </div>
         </div>

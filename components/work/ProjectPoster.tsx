@@ -16,7 +16,7 @@ export function ProjectPoster({ project: p, after }: { project: Project; after?:
       id={id} ground={p.lineupGround} n={n} endWord={p.endWord} frame={p.frame}
       nameK={fitK([{ text: p.name }]).toFixed(4)}
       name={
-        <DeliverLink href={`/work/${p.slug}`} className="work-name-link">
+        <DeliverLink href={`/work/${p.slug}`} className="work-name-link" morph>
           <FitText as="span" lines={p.name} size="xl" morph={p.slug} />
         </DeliverLink>
       }
