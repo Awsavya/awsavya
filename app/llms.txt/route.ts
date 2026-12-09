@@ -1,4 +1,4 @@
-import { about, projects, services, site } from "@/lib/site";
+import { about, keypost, pageMeta, projects, services, site } from "@/lib/site";
 
 // /llms.txt (llmstxt.org): a plain summary for AI tools, built from lib/site.ts so it never drifts from the pages.
 // Google says it does not use this file; other tools may. It repeats only what the pages say.
@@ -29,6 +29,10 @@ export function GET() {
     "## Services",
     "",
     ...services.map(s => `- [${s.name}](${site.url}/services/${s.slug}): ${s.short}`),
+    "",
+    "## Set up for you",
+    "",
+    `- [${keypost.name}](${site.url}/instagram): ${pageMeta.keypost.description}`,
     "",
     "## Contact",
     "",

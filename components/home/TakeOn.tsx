@@ -1,12 +1,13 @@
 import { Fragment } from "react";
 import { DeliverLink } from "@/components/chrome/DeliverLink";
 import { Section } from "@/components/chrome/Section";
+import { KeypostBand } from "@/components/instagram/KeypostBand";
 import { home, projectBySlug, services, servicesPage } from "@/lib/site";
 
 /**
  * Home, straight after the hero: four full-width rows on Ink, one per service, each a single link. The name
  * WIDENs and draws its bar on hover, focus or press; nothing animates on entry. Proof is plain text inside the
- * row (no nested links), and the builds follow as that proof.
+ * row (no nested links), and the builds follow as that proof. Keypost, the app we set up, closes the section.
  */
 export default function TakeOn() {
   return (
@@ -44,6 +45,7 @@ export default function TakeOn() {
       <div className="grid7 home-take__more">
         <DeliverLink href="/services" className="bar-link t-label home-take__all">{home.takeOnMore}</DeliverLink>
       </div>
+      <KeypostBand />
     </Section>
   );
 }

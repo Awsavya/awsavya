@@ -141,6 +141,7 @@ export type Service = {
   questions: readonly [string, string, string]; proof: readonly ProjectSlug[]; thisSite: boolean;
   metaDescription: string; // search snippet, 160 characters or fewer, names AWSAVYA
   stack: readonly { name: string; usedFor: string; where: string }[]; also: readonly string[]; formChip: string;
+  more?: { label: string; href: string }; // a page of ours that belongs under "We also build"
 };
 export const services: readonly Service[] = [
   {
@@ -204,6 +205,7 @@ export const services: readonly Service[] = [
       { name: "FastAPI and Jinja2", usedFor: "The review screen", where: "Build2Buzz" },
     ],
     also: ["Assistants that answer from your own documents", "Search across your documents", "Workflow automation between the tools you already use", "Webhooks and scheduled jobs"],
+    more: { label: "Keypost: Instagram posts from a typed idea", href: "/instagram" },
     formChip: "AI or automation",
     metaDescription: "AWSAVYA uses AI where its output can be checked, and builds automations that take repeat work off people. Backed by Build2Buzz.",
   },
@@ -241,6 +243,48 @@ export const work = {
   real: "What’s real here: the product, its stack and the way it works. What isn’t: every name, number and order on this page. That’s sample data, redrawn in code.",
   screenNote: "Interface redrawn in code for this site. Not a screenshot. Sample data.",
   next: "Next build", proofLink: (name: string) => `See how ${name} works`,
+} as const;
+
+// Keypost, the Instagram posting app we set up for a business (docs/superpowers/specs/2026-12-09-instagram-autopost-page-design.md).
+// Every fact comes from the app's own code (Awsavya/AutoPostInsta, web/public): its steps, labels, checks and status
+// messages. AutoPostInsta is the code's private name only: Meta's brand rules keep "Insta" and "gram" out of product names.
+// The app needs a person to type the idea and press Publish or pick a time: never say it posts by itself.
+export const keypost = {
+  name: "Keypost",
+  label: "Keypost for Instagram · a service we set up",
+  statement: "Type the idea. Get the Instagram post.",
+  lede: "We set Keypost up for your business. You type one line about the post. It writes the words, makes the picture, puts both on a poster in your brand and posts it to your Instagram, now or at a time you pick.",
+  howLink: "Try a sample post",
+  // The way in from Home (under What we take on) and Services (under the four rows).
+  bandKey: "Set up for you",
+  bandLine: "Type the idea. Get the Instagram post. An app we set up for your business.",
+  // The demo: the visitor presses the app's black button to run each step (components/instagram/KeypostTry.tsx).
+  howTitle: "Make a sample post.",
+  tryHint: "Try it yourself: press the black button in the app, where the yellow tag points. Each press runs the next step.",
+  tryDone: "That’s a whole post, idea to Instagram. Press Start over to run it again.",
+  states: [
+    { key: "type", label: "Type", line: "Type one line about the post. Stuck? It suggests three ideas." },
+    { key: "make", label: "Make", line: "AI writes the headline and the caption, and makes the picture. Or use your own photo." },
+    { key: "check", label: "Check", line: "See the finished poster in your brand and change any word. Checks catch a long headline, too many hashtags or a number to double check." },
+    { key: "post", label: "Post", line: "Post now or pick a time. It goes to your Instagram." },
+  ],
+  endWord: "Posted",
+  screenNote: "The app and the feed, redrawn in code for this site. Not screenshots. Sample data.",
+  setupTitle: "What we set up for you.",
+  setup: [
+    { title: "Your brand on every post.", body: "Your logo, colours and button go on every poster, so each post looks like yours." },
+    { title: "Your Instagram, connected.", body: "Keypost posts through Buffer, a posting service. You need an Instagram Professional account. There’s no Facebook developer setup." },
+    { title: "A private page for you.", body: "Keypost runs on its own web page, behind a password. Open it in any browser." },
+    { title: "AI pictures, or your photos.", body: "Let AI make the picture, or upload a photo you took." },
+  ],
+  faqTitle: "Questions about Keypost.",
+  faq: [
+    { q: "Do I still have to do anything?", a: "Yes, a little. You type the idea, check the poster, and press Publish or pick a time. Nothing goes out without you." },
+    { q: "Will the AI misspell my business name?", a: "No. The words on the poster are set by the app, in your fonts. AI only makes the picture." },
+    { q: "Can I use my own photos?", a: "Yes. Upload a photo instead of making one with AI." },
+    { q: "Is it labelled as AI?", a: "Keypost can add Instagram’s “AI info” label to each post, and it’s on by default." },
+    { q: "What does it cost?", a: "It depends on what we set up for you. Send a brief and we’ll quote." },
+  ],
 } as const;
 
 export const servicesPage = {
@@ -379,5 +423,6 @@ export const pageMeta = {
   services: { title: "AWSAVYA services: apps, websites, software and AI", absolute: true, description: "AWSAVYA builds mobile apps, websites and web platforms, custom software, and applied AI and automation. Each one is backed by something we built." },
   about: { title: "About AWSAVYA: Vivek and Yash’s software studio", absolute: true, description: "AWSAVYA is Vivek and Yash’s two-person software studio. What the name means, how we work, and answers to common questions." },
   contact: { title: "Contact AWSAVYA: start a brief", absolute: true, description: "Tell AWSAVYA how it works today and what has to work at the end. Or write to hello@awsavya.in." },
+  keypost: { title: "Keypost: Instagram posts from a typed idea — AWSAVYA", absolute: true, description: "Keypost, set up by AWSAVYA: type one line, and it writes the words, makes the picture and posts it to your Instagram, now or at a time you pick." },
   privacy: { title: "Privacy", description: "What AWSAVYA collects when you send a brief, how it’s used and delivered, and how to have it corrected or deleted." },
 } as const;

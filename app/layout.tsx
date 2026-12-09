@@ -13,6 +13,7 @@ import "./styles/chrome.css";
 import "./styles/home.css";
 import "./styles/work.css";
 import "./styles/pages.css";
+import "./styles/keypost.css";
 
 // Archivo sets every word; hierarchy comes from its width axis. Martian Mono is for live data only.
 const archivo = Archivo({ subsets: ["latin"], style: ["normal"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });

@@ -76,6 +76,7 @@ export default async function ServiceDetail({ params }: Props) {
               <p className="t-label pg-also__key">{servicesPage.alsoTitle}</p>
               <ul className="t-body pg-also__list">
                 {s.also.map(a => <li key={a}>{a}</li>)}
+                {s.more && <li><DeliverLink href={s.more.href} className="bar-link">{s.more.label}</DeliverLink></li>}
               </ul>
             </div>
           </div>

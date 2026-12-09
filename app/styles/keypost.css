@@ -1,0 +1,236 @@
+/* KEYPOST unit styles (/instagram). Classes start with kp-. Shared classes and tokens come from chrome.css, work.css
+   (the state machinery, the drawn browser and the long steps) and globals.css: composed here, never redefined. */
+
+/* ================================================================== hero (Ink) */
+.kp-hero__grid{ row-gap: var(--s-4); }
+.kp-hero__label, .kp-hero__name{ grid-column: a1 / end; }
+.kp-hero__text{ grid-column: a4 / end; display: grid; row-gap: var(--s-4); justify-items: start; margin-top: var(--s-3); }
+.kp-hero__act{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); margin-top: var(--s-2); }
+@media (max-width: 639px){ .kp-hero__text{ grid-column: a1 / end; margin-top: 0; } }
+
+/* ================================================================== the way in (KeypostBand): a ruled row at the
+   end of Home's What we take on and of the Services rows. Laid out like Next service (pages.css). */
+.kp-band{ row-gap: var(--s-2); align-items: baseline; margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--hair); }
+.kp-band__key{ grid-column: a1 / a4; }
+.kp-band__name, .kp-band__line{ grid-column: a4 / end; }
+.kp-band__link{ --tap: 48px; }
+@media (max-width: 1023px){ .kp-band__key, .kp-band__name{ grid-column: a1 / end; } }
+@media (max-width: 639px){ .kp-band__line{ grid-column: a1 / end; } }
+
+/* ================================================================== the demo (KeypostTry): the steps beside the app
+   The device sizes itself to the screen's height, so the app and its black button fit in one view. */
+/* The yellow label and button are the app's (on its poster and the feed's avatar); nothing else on the page uses it. */
+.kp-try{ --kp-yellow: #FFC83D; --stamp-drop: calc(.95 * var(--stamp-m)); row-gap: var(--s-6); align-items: start; }
+.kp-try__side{ grid-column: a1 / a4; display: grid; row-gap: var(--s-5); align-content: start; padding-right: var(--gutter); }
+.kp-try__again{ display: flex; }
+.kp-try__steps{ display: grid; row-gap: var(--s-4); }
+.kp-try__stage{ grid-column: a4 / end; min-width: 0; margin: 0; }
+.kp-try .work-devbox{ width: 100%; }
+.kp-try .work-device--browser{ width: min(100%, calc((100svh - var(--header-h) - 2 * var(--s-5) - var(--stamp-drop) - 3rem) * 1.6)); }
+/* The stamp drops off the device's lower-left corner, as on the project pages; the note moves down by the drop. */
+.kp-try .work-devbox > .stamp.work-stamp{ right: auto; left: -.35em; bottom: -.95em; }
+.kp-try__note{ margin-top: calc(var(--s-3) + var(--stamp-drop)); max-width: 42ch; }
+/* Stacked (tablets and phones): only the current step's line, so the app and its button come into view sooner. */
+@media (max-width: 1023px){
+  .kp-try__side, .kp-try__stage{ grid-column: a1 / end; padding-right: 0; }
+  .kp-try__step:not([aria-current]){ display: none; }
+}
+/* Phones: the device stands up (4 / 5). */
+@media (max-width: 639px){
+  .kp-try{ row-gap: var(--s-4); }
+  .kp-try .work-device--browser{ aspect-ratio: 4 / 5; width: min(100%, calc((100svh - var(--header-h) - 9rem) * .8)); }
+}
+
+/* ------------------------------------------------------------------ after Publish: the post lands in the feed
+   Publish fills its bar (.72s), then the phone rises in front of the app's poster (centred over the app on phones),
+   the new post drops in under the feed's top bar, and the stamp lands. Motion Off: all of it fades, nothing moves. */
+.kp-try .kp-phone{
+  position: absolute; z-index: 2; top: -7%; right: 5%; height: 114%;
+  opacity: 0; visibility: hidden; transform: translateY(12%);
+  transition: opacity var(--d-3) var(--ease-settle), transform var(--d-3) var(--ease-settle), visibility 0s linear var(--d-3);
+}
+.kp-try[data-phase="posted"] .kp-phone{ opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (max-width: 639px){ .kp-try .kp-phone{ top: 3%; height: 94%; right: 50%; translate: 50% 0; } }
+
+.kp-feed{ flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; font-size: .92em; }
+.kp-feed__top{ display: flex; align-items: center; gap: .6em; padding: .45em .8em; border-bottom: 1px solid var(--hair); }
+.kp-feed__back{ font-size: 1.5em; line-height: 1; }
+.kp-feed__bar{ display: grid; line-height: 1.15; }
+.kp-feed__handle{ font-family: var(--font-data); --wdth: 87.5; font-size: .8em; color: var(--fg-2); }
+.kp-feed__title{ font-weight: 700; }
+.kp-feed__list{ flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.kp-feed__post{
+  display: grid; row-gap: .45em;
+  opacity: 0; transform: translateY(-2em);
+  transition: opacity var(--d-3) var(--ease-settle) var(--d-2), transform var(--d-3) var(--ease-settle) var(--d-2);
+}
+.kp-try[data-phase="posted"] .kp-feed__post{ opacity: 1; transform: none; }
+.kp-feed__head{ display: flex; align-items: center; gap: .5em; padding: .5em .8em 0; }
+.kp-feed__avatar{
+  display: grid; place-items: center; flex: none; width: 2.2em; height: 2.2em; border-radius: 50%;
+  background: var(--kp-yellow); font-size: .7em; font-weight: 800; --wdth: 112;
+}
+.kp-feed__who{ font-weight: 700; }
+.kp-feed__when{ margin-left: auto; font-size: .85em; color: var(--fg-2); white-space: nowrap; }
+.kp-feed .kp-poster{ flex: none; width: 100%; height: auto; align-self: auto; border-inline: 0; }
+.kp-feed__acts{ display: flex; gap: .75em; padding: 0 .8em; }
+.kp-feed__acts svg{ width: 1.4em; height: 1.4em; }
+.kp-feed__save{ margin-left: auto; }
+.kp-feed__cap{
+  padding: 0 .8em; font-size: .9em; white-space: pre-line;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+
+/* ================================================================== the drawn app: the step's panel, then the poster
+   Lives inside .work-device__screen, which keeps the light palette in both themes. Sizes are in em of the screen's
+   font size, so the drawing scales with the device. */
+.kp-app__top{
+  flex: 0 0 auto; display: flex; align-items: baseline; justify-content: space-between; gap: .4em .9em;
+  padding: .65em 1.1em; border-bottom: 1px solid var(--hair);
+}
+.kp-app__brand{ font-weight: 780; --wdth: 112; letter-spacing: .005em; }
+.kp-app__step{ font-family: var(--font-data); --wdth: 87.5; font-size: .85em; color: var(--fg-2); text-align: right; }
+.kp-app__body{ flex: 1 1 auto; min-height: 0; display: flex; gap: 1.2em; padding: 1em 1.1em; }
+.kp-app__panel{ display: grid; flex: 1 1 0; min-width: 0; align-self: start; }
+
+.kp-card{ display: grid; row-gap: .45em; align-content: start; min-width: 0; }
+.kp-card__head{
+  display: flex; align-items: baseline; gap: .55em; padding-bottom: .4em; border-bottom: 1px solid var(--fg);
+  font-weight: 680; --wdth: 125; text-transform: uppercase; letter-spacing: .05em;
+}
+.kp-card__head--next{ margin-top: .6em; }
+.kp-num{ font-family: var(--font-data); --wdth: 87.5; font-weight: 500; letter-spacing: 0; color: var(--fg-2); }
+.kp-label{ display: flex; justify-content: space-between; gap: .6em; font-size: .85em; color: var(--fg-2); }
+.kp-count{ font-family: var(--font-data); --wdth: 87.5; white-space: nowrap; }
+.kp-field{ padding: .45em .6em; border: 1px solid var(--rule); background: var(--paper); }
+.kp-field--idea{ min-height: 3.4em; }
+.kp-field--caption{
+  font-size: .9em; white-space: pre-line;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden;
+}
+/* The cursor still in the idea box: it blinks on the beat. Motion Off stops it (globals.css), and it stays shown. */
+.kp-caret{
+  display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: var(--ink);
+  animation: kp-blink 1.08s steps(1) infinite;
+}
+@keyframes kp-blink{ 50%{ opacity: 0; } }
+
+.kp-row{ display: flex; flex-wrap: wrap; gap: .5em; margin-top: .2em; }
+.kp-btn{ display: inline-block; padding: .45em .8em; border: 1px solid var(--rule); background: transparent; font-size: .9em; font-weight: 680; --wdth: 112; line-height: 1.3; }
+/* The one button each step asks for (a real button): filled black, a ring breathing round it. Motion Off holds the
+   ring still; on keyboard focus the site's focus ring takes its place. */
+.kp-btn--go{
+  position: relative; border-color: var(--ink); background: var(--ink); color: var(--paper);
+  transition: background-color var(--d-1) linear, border-color var(--d-1) linear;
+}
+.kp-btn--go::after{
+  content: ""; position: absolute; inset: -5px; border: 2px solid var(--ink); pointer-events: none;
+  animation: kp-ring 1.08s var(--ease-drive) infinite alternate;
+}
+@keyframes kp-ring{ to{ opacity: .2; } }
+@media (hover: hover){ .kp-btn--go:hover{ background: var(--ink-2); border-color: var(--ink-2); } }
+.kp-btn--go:active{ background: var(--graphite); border-color: var(--graphite); }
+.kp-btn--go:focus-visible::after{ display: none; }
+/* Publish while it sends: a lighter bar fills behind the label, and the ring rests. */
+.kp-btn__text{ position: relative; }
+.kp-btn__fill{ position: absolute; inset: 0; background: var(--graphite); transform: scaleX(0); transform-origin: left center; }
+.kp-try[data-phase="sending"] .kp-btn__fill{ transform: scaleX(1); transition: transform var(--d-4) var(--ease-drive); }
+.kp-btn--go[aria-disabled="true"]{ cursor: progress; }
+.kp-btn--go[aria-disabled="true"]::after{ animation: none; opacity: 0; }
+.kp-btn--done{ border-color: var(--graphite); background: var(--graphite); color: var(--paper); }
+
+/* The tutorial tag: hangs under the button to press, its notch pointing up at it, and bobs toward it on the beat.
+   In the app's yellow so it can't be mistaken for the app's own ink controls. Fine pointers read "Click here",
+   touch screens "Tap here". It leaves while Publish sends. Motion Off: it holds still. */
+.kp-coach{
+  position: absolute; z-index: 3; top: calc(100% + .8em); left: 0; display: grid; row-gap: .1em;
+  width: max-content; max-width: 13em; padding: .5em .8em .55em;
+  background: var(--kp-yellow); color: var(--ink); text-align: left; font-size: 1.15em; font-weight: 500; line-height: 1.25;
+  animation: kp-bob 1.08s var(--ease-settle) infinite alternate;
+}
+.kp-coach::before{ content: ""; position: absolute; left: 1.1em; top: -.4em; width: .8em; height: .8em; background: inherit; rotate: 45deg; }
+.kp-coach__do{ display: flex; align-items: center; gap: .35em; font-size: 1.1em; font-weight: 760; --wdth: 112; }
+.kp-coach__icon{ flex: none; width: 1em; height: 1em; fill: var(--ink); }
+.kp-coach__says{ font-size: .9em; }
+.kp-coach__tap{ display: none; }
+@media (hover: none) and (pointer: coarse){ .kp-coach__click, .kp-coach__icon{ display: none; } .kp-coach__tap{ display: inline; } }
+@keyframes kp-bob{ to{ transform: translateY(.35em); } }
+.kp-btn--go[aria-disabled="true"] .kp-coach{ display: none; }
+.kp-btn--full{ display: block; width: 100%; margin-top: .5em; text-align: center; }
+
+.kp-checks{ display: grid; row-gap: .45em; margin-top: .2em; }
+.kp-check, .kp-tick, .kp-status{ position: relative; padding-left: 1.6em; }
+.kp-check::before, .kp-tick::before{
+  content: "✓"; content: "✓" / ""; position: absolute; left: 0; top: .1em; width: 1.15em; height: 1.15em;
+  display: grid; place-items: center; font-size: .9em; font-weight: 700; line-height: 1;
+  background: var(--ink); color: var(--paper);
+}
+.kp-check[data-kind="warn"]::before{ content: "!"; content: "!" / ""; background: var(--kp-yellow); color: var(--ink); }
+.kp-check[data-kind="bad"]::before{ content: "×"; content: "×" / ""; background: var(--fault); color: var(--paper); }
+.kp-tick{ font-size: .9em; }
+
+.kp-modes{ display: flex; flex-wrap: wrap; gap: .4em; margin-top: .2em; }
+.kp-mode{ padding: .3em .65em; border: 1px solid var(--rule); font-size: .88em; }
+.kp-mode--on{ border-color: var(--ink); background: var(--ink); color: var(--paper); font-weight: 600; }
+/* "Sent." arrives only once Publish has gone through ([data-phase="posted"] on the demo's root). */
+.kp-status{
+  margin-top: .3em; font-size: .9em; font-weight: 600;
+  opacity: 0; visibility: hidden; transition: opacity var(--d-2) var(--ease-settle), visibility 0s linear var(--d-2);
+}
+.kp-try[data-phase="posted"] .kp-status{ opacity: 1; visibility: visible; transition-delay: 0s; }
+.kp-status::before{ content: ""; position: absolute; left: .25em; top: .45em; width: .6em; height: .6em; border-radius: 50%; background: var(--ink); }
+
+/* ------------------------------------------------------------------ the poster (1080 × 1350, as the app draws it)
+   Its own container: every size is a share of the poster's width (cqi), so it reads the same at any device size.
+   Its yellow (--kp-yellow) is set on .kp-try. */
+.kp-poster{
+  container-type: size; flex: none; height: 100%; aspect-ratio: 4 / 5; overflow: hidden;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--rule);
+}
+/* cqi inside the poster: the wrapper's padding resolves against the poster, not the device around it. */
+.kp-poster__in{ height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; padding: 6cqi 6cqi 4.5cqi; }
+.kp-poster__top{ display: grid; justify-items: start; row-gap: 2.8cqi; padding-bottom: 4cqi; }
+.kp-poster__label{
+  padding: .6em 1.3em; border-radius: 999px; background: var(--kp-yellow); color: var(--ink);
+  font-family: var(--font-data); --wdth: 87.5; font-size: max(2.2cqi, 6px); font-weight: 600; text-transform: uppercase; letter-spacing: .02em;
+}
+.kp-poster__head{ display: grid; width: 100%; font-size: 8cqi; font-weight: 800; --wdth: 100; line-height: 1.04; letter-spacing: -.012em; }
+.kp-poster__photo{ display: grid; margin-inline: -6cqi; min-height: 0; background: var(--rule); }
+.kp-poster__empty{
+  place-self: center; font-family: var(--font-data); --wdth: 87.5; font-size: max(2.4cqi, 6px); font-weight: 500;
+  text-transform: uppercase; color: var(--graphite);
+}
+.kp-poster__pic, .kp-poster__art{ display: block; width: 100%; height: 100%; }
+.kp-poster__offer{ display: grid; padding-top: 3.4cqi; font-size: 3.1cqi; font-weight: 450; line-height: 1.3; }
+.kp-poster__foot{ display: flex; align-items: center; justify-content: space-between; gap: 2cqi; padding-top: 4cqi; }
+.kp-poster__logo{ font-size: 3.4cqi; font-weight: 800; --wdth: 112; text-transform: uppercase; letter-spacing: .01em; }
+.kp-poster__cta{
+  padding: .9em 1.6em; border-radius: 999px; background: var(--kp-yellow); color: var(--ink); white-space: nowrap;
+  font-family: var(--font-data); --wdth: 87.5; font-size: max(2.1cqi, 6px); font-weight: 600; text-transform: uppercase;
+}
+/* Before the AI fills it in: grey bars where the words will go. */
+.kp-bars{ display: grid; row-gap: .25em; align-content: start; }
+.kp-bars > span{ display: block; height: .62em; background: var(--rule); }
+.kp-bars > span:first-child{ width: 78%; }
+.kp-bars > span:last-child{ width: 46%; }
+.kp-bars--thin > span{ height: .7em; }
+
+/* ------------------------------------------------------------------ a small device: only what each step needs */
+@container work-device (max-width: 599px){
+  .kp-card__head, .kp-label{ display: none; }
+  .kp-app__top{ padding: .55em .8em; }
+  .kp-app__brand{ display: none; }
+  .kp-app__step{ text-align: left; }
+  .kp-app__body{ gap: .8em; padding: .7em .8em; }
+  .kp-field--idea{ min-height: 0; }
+}
+/* A very small device (phones, a short tablet column): just the field or button each step presses. */
+@container work-device (max-width: 439px){
+  .kp-wide{ display: none; }
+}
+/* Phones: the device stands up (4 / 5, see the demo above), so the panel goes above the poster. */
+@media (max-width: 639px){
+  .kp-app__body{ flex-direction: column; }
+  .kp-app__panel{ flex: none; align-self: stretch; }
+  .kp-poster{ flex: 1 1 0; min-height: 0; height: auto; align-self: center; }
+}

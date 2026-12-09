@@ -10,6 +10,7 @@ export const POSTER_ADV: Record<string, number> = {
   "NOTHING TO": 4.403, "DELIVER.": 3.307, "FOUR BUILDS.": 4.925, "PRIVACY.": 3.296,
   "MOBILE APPS": 4.927, "WEBSITES AND": 5.428, "WEB PLATFORMS": 6.221,
   CUSTOM: 3.146, SOFTWARE: 4.049, "APPLIED AI AND": 5.66, AUTOMATION: 4.925,
+  KEYPOST: 3.406,
 };
 export const A4_AVAIL = 0.55, SAFETY = 0.98, EST_PER_CHAR = 0.47;
 export type FitLine = { text: string; indent?: "a1" | "a4" };
