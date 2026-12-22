@@ -41,7 +41,7 @@ export const viewport: Viewport = {
 // Built only from lib/site.ts, so it never claims more than the pages do.
 const organization = {
   "@context": "https://schema.org",
-  // Organization only: ProfessionalService is a LocalBusiness type and would need a street address we don't publish.
+  // Organization only: ProfessionalService is a LocalBusiness type and would need a street address we don't publish. The city is enough here.
   "@type": "Organization",
   "@id": `${site.url}#organization`,
   name: site.name,
@@ -51,6 +51,7 @@ const organization = {
   logo: `${site.url}/favicon-512.png`, // the 512px square VY icon; the full logo files live in /brand/
   image: `${site.url}/opengraph-image`,
   email: site.email,
+  address: { "@type": "PostalAddress", addressLocality: site.city.name, addressRegion: site.city.region, addressCountry: site.city.country },
   description: site.description,
   founder: founders.map(f => ({ "@type": "Person", name: f.name })),
   hasOfferCatalog: {

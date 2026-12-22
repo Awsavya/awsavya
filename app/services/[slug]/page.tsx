@@ -18,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = serviceBySlug((await params).slug);
-  return s ? pageMetadata({ title: s.name, description: s.metaDescription, path: `/services/${s.slug}` }) : {};
+  return s ? pageMetadata({ title: s.searchTitle, absolute: true, description: s.metaDescription, path: `/services/${s.slug}` }) : {};
 }
 
 // Ink poster → Paper questions → Silver proof → Paper stack, then the next service under a rule → Silver close.
@@ -33,6 +33,7 @@ export default async function ServiceDetail({ params }: Props) {
     <Page key={slug} id="service">
       <Section ground="ink" labelledBy="service-h1">
         <div className="grid7 pg-hero">
+          <p className="t-label fg-2 pg-hero__key">{s.searchLine}</p>
           <FitText as="h1" id="service-h1" size="xl" tabIndex={-1} lines={s.lines} />
           <p className="t-statement pg-c-a4">{s.lede}</p>
           <div className="pg-c-meta">

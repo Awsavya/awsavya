@@ -148,6 +148,7 @@ html[data-theme="dark"][data-header-ground="stamp"] .hdr{ --hdr-bg: var(--paper)
 
 .hdr__wrap, .menu__top > .wrap{ height: 100%; }
 .hdr__in, .menu__bar{ height: 100%; align-items: center; }
+.hdr__in > *{ grid-row: 1; } /* from 1024 to 1279px the mark and nav share a column: without this the nav drops to a second row */
 .hdr__mark{
   grid-column: a1 / a4; justify-self: start; position: relative;
   display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: inherit;

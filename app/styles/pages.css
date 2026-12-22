@@ -7,6 +7,9 @@
 .pg-hero, .pg-block{ row-gap: var(--s-6); align-items: start; }
 @media (max-width: 639px){ .pg-hero, .pg-block{ row-gap: var(--s-5); } }
 
+.pg-hero__key{ grid-column: a1 / end; margin-bottom: calc(var(--s-3) - var(--s-6)); } /* sits close above its H1 */
+@media (max-width: 639px){ .pg-hero__key{ margin-bottom: calc(var(--s-3) - var(--s-5)); } }
+
 .pg-c-title{ grid-column: a1 / v; }
 .pg-c-a4{ grid-column: a4 / end; }
 .pg-c-meta{ grid-column: y / end; }

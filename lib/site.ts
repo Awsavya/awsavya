@@ -11,13 +11,15 @@ export const site = {
   // Confirmed by the owners, December 2026. The number is public on purpose: it is how people order a kankotri.
   whatsapp: { number: "918849721477", display: "+91 88497 21477" },
   instagram: { handle: "@awsavya.in", url: "https://www.instagram.com/awsavya.in/" },
+  // Confirmed by the owners, December 2026. City only: we publish no street address, here or in the structured data.
+  city: { name: "Ahmedabad", region: "Gujarat", country: "IN" },
   // Fixed, as on the classic site: canonicals, sitemap and structured data always name the production address,
   // whatever environment the build runs in (previews included).
   url: "https://www.awsavya.in",
   updated: "2026-12-22", // sitemap lastModified: the day this edition went live. Bump it when pages change.
   title: "AWSAVYA — mobile apps, websites, custom software and applied AI",
   // The definitional sentence: kept under 160 characters so search results show it whole.
-  description: "AWSAVYA is Vivek and Yash’s two-person studio. We design and build mobile apps, websites, custom software, and applied AI and automation.",
+  description: "AWSAVYA is Vivek and Yash’s two-person studio in Ahmedabad. We design and build mobile apps, websites, custom software, and applied AI and automation.",
   alternateName: ["awsavya.in"], // Google's site-name docs: the lowercase domain as the last alternate
   // Official profiles only, each one linking back to the site. Add LinkedIn and others when they exist.
   sameAs: ["https://github.com/Awsavya", "https://www.instagram.com/awsavya.in/"],
@@ -177,6 +179,8 @@ export const nextProject = (slug: ProjectSlug) => projects[(projects.findIndex(p
 export type Service = {
   slug: ServiceSlug; name: string; short: string; lede: string; lines: readonly string[]; // lines = H1 poster split (all a1)
   questions: readonly [string, string, string]; proof: readonly ProjectSlug[]; thisSite: boolean;
+  // What people type into Google for this work (checked December 2026), and where we are. searchLine shows above the H1.
+  searchTitle: string; searchLine: string;
   metaDescription: string; // search snippet, 160 characters or fewer, names AWSAVYA
   stack: readonly { name: string; usedFor: string; where: string }[]; also: readonly string[]; formChip: string;
   more?: { label: string; href: string }; // a page of ours that belongs under "We also build"
@@ -197,7 +201,8 @@ export const services: readonly Service[] = [
     ],
     also: ["Apps for Android and iPhone from one Flutter codebase", "Installable web apps (PWAs)", "Offline-first apps that sync when they can"],
     formChip: "Mobile app",
-    metaDescription: "AWSAVYA builds mobile apps, in Kotlin or Flutter, for people who use them away from a desk. Backed by two of our own builds: TripSplit and Har Apparels.",
+    searchTitle: "Mobile App Development in Ahmedabad | AWSAVYA", searchLine: "Mobile app development in Ahmedabad",
+    metaDescription: "AWSAVYA builds mobile apps in Ahmedabad, in Kotlin or Flutter, for people who use them away from a desk. Backed by our own TripSplit and Har Apparels.",
   },
   {
     slug: "websites-and-web-platforms", name: "Websites and web platforms", lines: ["Websites and", "web platforms"],
@@ -213,7 +218,8 @@ export const services: readonly Service[] = [
     ],
     also: ["Company and product websites", "Web platforms with several kinds of user", "Accessible, fast pages"],
     formChip: "Website or web platform",
-    metaDescription: "AWSAVYA builds websites that say plainly what you do, and web platforms where several kinds of user share one system. Backed by QuicklyCart and Har Apparels.",
+    searchTitle: "Website Design in Ahmedabad | AWSAVYA", searchLine: "Website design in Ahmedabad",
+    metaDescription: "AWSAVYA designs and builds websites in Ahmedabad that say plainly what you do, and web platforms where several kinds of user share one system.",
   },
   {
     slug: "custom-software", name: "Custom software", lines: ["Custom", "software"],
@@ -228,7 +234,8 @@ export const services: readonly Service[] = [
     ],
     also: ["Operations dashboards", "Client portals", "Internal tools", "API integrations"],
     formChip: "Custom software",
-    metaDescription: "AWSAVYA builds custom software shaped around how one operation actually runs, backed by Har Apparels and QuicklyCart.",
+    searchTitle: "Custom Software Development in Ahmedabad | AWSAVYA", searchLine: "Custom software development in Ahmedabad",
+    metaDescription: "AWSAVYA builds custom software in Ahmedabad, shaped around how one operation actually runs. Backed by Har Apparels and QuicklyCart.",
   },
   {
     slug: "applied-ai-and-automation", name: "Applied AI and automation", lines: ["Applied AI and", "automation"],
@@ -245,7 +252,8 @@ export const services: readonly Service[] = [
     also: ["Assistants that answer from your own documents", "Search across your documents", "Workflow automation between the tools you already use", "Webhooks and scheduled jobs"],
     more: { label: "Keypost: Instagram posts from a typed idea", href: "/instagram" },
     formChip: "AI or automation",
-    metaDescription: "AWSAVYA uses AI where its output can be checked, and builds automations that take repeat work off people. Backed by Build2Buzz.",
+    searchTitle: "AI Automation in Ahmedabad | AWSAVYA", searchLine: "AI automation in Ahmedabad",
+    metaDescription: "AI automation from AWSAVYA, in Ahmedabad: AI whose output can be checked, and automations that take repeat work off people. Backed by Build2Buzz.",
   },
 ];
 export const serviceBySlug = (slug: string) => services.find(s => s.slug === slug);
@@ -254,7 +262,7 @@ export const nextService = (slug: ServiceSlug) => services[(services.findIndex(s
 export const home = {
   // The promise leads; the lede is the definitional sentence (what we build, who we are), so it stays on the page.
   h1Lines: ["Send us the messy version.", "We’ll build the version that settles it."],
-  lede: "We’re Vivek and Yash, a two-person studio. We design and build mobile apps, websites, custom software, and applied AI and automation.",
+  lede: "We’re Vivek and Yash, a two-person studio in Ahmedabad. We design and build mobile apps, websites, custom software, and applied AI and automation.",
   // The hero's second link, beside Start a brief: the proof, one step away.
   buildsLink: "See the four builds",
   lineupTitle: "Four builds. All ours.",
@@ -332,7 +340,7 @@ export const keypost = {
 // Never promise a delivery time: it is agreed per order.
 export const kankotri = {
   name: "Kankotri",
-  label: "Video kankotri · for weddings",
+  label: "Kankotri video maker in Ahmedabad",
   statement: "Your kankotri, as a video.",
   gujarati: "તમારી કંકોત્રી, હવે વીડિયોમાં.",
   lede: "Your names, your family and your dates, in Gujarati and English, set to music and ready to send on WhatsApp.",
@@ -373,6 +381,7 @@ export const kankotri = {
   faq: [
     { q: "What does it cost?", a: "From ₹1,999. Tell us the design you like and we’ll give you the exact price before we start." },
     { q: "How long does it take?", a: "It depends on the design. Send us your wedding date and we’ll agree a delivery date before we start." },
+    { q: "Where are you?", a: "In Ahmedabad, Gujarat. We make digital kankotris to order on WhatsApp: you send your card there, check the text there and get the finished video there." },
     { q: "Can I get a PDF as well?", a: "Yes. Ask for it when you order." },
     { q: "Can you work from our printed card?", a: "Yes. Send a photo of it on WhatsApp and we’ll take the wording from there. You check it before we make the video." },
     { q: "Will you show our kankotri to other people?", a: "Only if you say yes, and only the parts you agree to." },
@@ -411,6 +420,7 @@ export const about = {
   faqTitle: "Questions about AWSAVYA.",
   faq: [
     { q: "What is AWSAVYA?", a: "AWSAVYA is a two-person software studio run by Vivek and Yash. We design and build mobile apps, websites and web platforms, custom software, and applied AI and automation." },
+    { q: "Where is AWSAVYA based?", a: "In Ahmedabad, Gujarat, India. Wherever you are, you can send a brief, write to hello@awsavya.in or message us on WhatsApp." },
     { q: "What does the name AWSAVYA mean?", a: "AWSAVYA brings together Apps, Web, Software, Artificial Intelligence and Automation. The V and Y in the name stand for the founders, Vivek and Yash." },
     { q: "Who will I work with?", a: "Vivek and Yash. You talk to the two people who scope, design and build the work, with no account managers in between." },
     { q: "What has AWSAVYA built?", a: "Four products of our own: Har Apparels, factory software in use at a denim manufacturing plant, as a Flutter app and a Django website; TripSplit, an offline-first Android app for group expenses; Build2Buzz, an AI app that drafts LinkedIn posts from a project’s README and live demo for a person to approve; and QuicklyCart, a local commerce web platform. They are built projects, not client work, and the previews on this site use sample data." },
@@ -428,7 +438,7 @@ export const timelineDisclaimer = "Timelines are indicative estimates based on t
 export const contact = {
   h1Lines: ["Start a", "brief."],
   statement: "Tell us how it works today and what has to work at the end. One of us replies from hello@awsavya.in.",
-  aside: "Prefer email? Write to hello@awsavya.in. We read every brief ourselves.",
+  aside: "We’re in Ahmedabad, Gujarat. Prefer email? Write to hello@awsavya.in. We read every brief ourselves.",
   // Each step restates a fact published elsewhere (this statement, phases[0], about.how): change them together.
   nextTitle: "What happens next",
   next: [
@@ -473,7 +483,7 @@ export const closeRow = {
 } as const;
 
 export const footer = {
-  signoff: (year: number) => `Built by Vivek and Yash. © ${year} AWSAVYA.`,
+  signoff: (year: number) => `Built by Vivek and Yash in Ahmedabad. © ${year} AWSAVYA.`,
   end: "End of page",
   motion: { legend: "Motion", on: "On", off: "Off", offNote: "Motion off. Everything’s already settled.", onNote: "Motion on." },
   theme: {
@@ -514,13 +524,14 @@ export const privacy = {
   ask: "Write to hello@awsavya.in about any of this, including a request to delete your details.",
 } as const;
 
-// Brand-first titles (absolute: shown as written, without the " · AWSAVYA" suffix). Descriptions stay under 160 characters.
+// Titles shown as written (absolute), without the " · AWSAVYA" suffix. Brand first, except Kankotri, which leads with
+// what people type into Google, like each service's searchTitle. Descriptions stay under 160 characters.
 export const pageMeta = {
   work: { title: "AWSAVYA work: four built projects", absolute: true, description: "Har Apparels, TripSplit, Build2Buzz and QuicklyCart: factory software, a trip app, an AI drafting app and a commerce platform, built by AWSAVYA." },
   services: { title: "AWSAVYA services: apps, websites, software and AI", absolute: true, description: "AWSAVYA builds mobile apps, websites and web platforms, custom software, and applied AI and automation. Each one is backed by something we built." },
-  about: { title: "About AWSAVYA: Vivek and Yash’s software studio", absolute: true, description: "AWSAVYA is Vivek and Yash’s two-person software studio. What the name means, how we work, and answers to common questions." },
-  contact: { title: "Contact AWSAVYA: start a brief", absolute: true, description: "Tell AWSAVYA how it works today and what has to work at the end. Or write to hello@awsavya.in." },
-  kankotri: { title: "Video kankotri for weddings, from ₹1,999 — AWSAVYA", absolute: true, description: "Your wedding kankotri as a video, in Gujarati and English, set to music and ready to send on WhatsApp. Five designs, from ₹1,999. Order on WhatsApp." },
+  about: { title: "About AWSAVYA: Vivek and Yash’s software studio", absolute: true, description: "AWSAVYA is Vivek and Yash’s two-person software studio in Ahmedabad. What the name means, how we work, and answers to common questions." },
+  contact: { title: "Contact AWSAVYA: start a brief", absolute: true, description: "AWSAVYA is a software studio in Ahmedabad. Tell us how it works today and what has to work at the end, or write to hello@awsavya.in." },
+  kankotri: { title: "Gujarati Kankotri Video Maker, from ₹1,999 | AWSAVYA", absolute: true, description: "Your wedding kankotri as a video, made in Ahmedabad, in Gujarati and English, set to music. Five designs, from ₹1,999. Order on WhatsApp." },
   keypost: { title: "Keypost: Instagram posts from a typed idea — AWSAVYA", absolute: true, description: "Keypost, set up by AWSAVYA: type one line, and it writes the words, makes the picture and posts it to your Instagram, now or at a time you pick." },
   privacy: { title: "Privacy", description: "What AWSAVYA collects when you send a brief, how it’s used and delivered, and how to have it corrected or deleted." },
 } as const;
