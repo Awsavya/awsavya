@@ -6,16 +6,12 @@
 .kp-hero__label, .kp-hero__name{ grid-column: a1 / end; }
 .kp-hero__text{ grid-column: a4 / end; display: grid; row-gap: var(--s-4); justify-items: start; margin-top: var(--s-3); }
 .kp-hero__act{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); margin-top: var(--s-2); }
-@media (max-width: 639px){ .kp-hero__text{ grid-column: a1 / end; margin-top: 0; } }
-
-/* ================================================================== the way in (KeypostBand): a ruled row at the
-   end of Home's What we take on and of the Services rows. Laid out like Next service (pages.css). */
-.kp-band{ row-gap: var(--s-2); align-items: baseline; margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--hair); }
-.kp-band__key{ grid-column: a1 / a4; }
-.kp-band__name, .kp-band__line{ grid-column: a4 / end; }
-.kp-band__link{ --tap: 48px; }
-@media (max-width: 1023px){ .kp-band__key, .kp-band__name{ grid-column: a1 / end; } }
-@media (max-width: 639px){ .kp-band__line{ grid-column: a1 / end; } }
+@media (max-width: 639px){
+  .kp-hero__text{ grid-column: a1 / end; margin-top: 0; }
+  /* Held steady while Archivo loads: its wider capitals took the label to two lines and dropped the link below the button. */
+  .kp-hero__label{ min-height: 2lh; }
+  .kp-hero__act{ flex-direction: column; align-items: flex-start; }
+}
 
 /* ================================================================== the demo (KeypostTry): the steps beside the app
    The device sizes itself to the screen's height, so the app and its black button fit in one view. */

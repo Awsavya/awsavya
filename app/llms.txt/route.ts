@@ -1,4 +1,4 @@
-import { about, keypost, pageMeta, projects, services, site } from "@/lib/site";
+import { about, kankotri, keypost, pageMeta, projects, services, site } from "@/lib/site";
 
 // /llms.txt (llmstxt.org): a plain summary for AI tools, built from lib/site.ts so it never drifts from the pages.
 // Google says it does not use this file; other tools may. It repeats only what the pages say.
@@ -12,7 +12,7 @@ export function GET() {
     "",
     about.meaning,
     "",
-    "The four products below are the founders' own built projects, not client work. Product previews on the site are redrawn in code with sample data.",
+    "The four products below are the founders' own built projects, not client work. Product previews on the site are redrawn in code, and the screenshots on the project pages show the real products filled with sample data.",
     "",
     "## Pages",
     "",
@@ -30,13 +30,16 @@ export function GET() {
     "",
     ...services.map(s => `- [${s.name}](${site.url}/services/${s.slug}): ${s.short}`),
     "",
-    "## Set up for you",
+    "## Made to order",
     "",
+    `- [${kankotri.name}](${site.url}/kankotri): ${pageMeta.kankotri.description}`,
     `- [${keypost.name}](${site.url}/instagram): ${pageMeta.keypost.description}`,
     "",
     "## Contact",
     "",
     `- Email: ${site.email}`,
+    `- WhatsApp: ${site.whatsapp.display}`,
+    `- Instagram: ${site.instagram.url}`,
     `- Brief form: ${site.url}/contact`,
     "",
   ];

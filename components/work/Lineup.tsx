@@ -4,8 +4,8 @@ import { home, projects } from "@/lib/site";
 import { ProjectPoster } from "./ProjectPoster";
 
 /**
- * Home, after what we take on: a Paper intro (a break between the Ink services and the Ink poster), one
- * full-screen poster (the first build, which shares the hero's settle-up idea), then the other builds as short
+ * Home, after what we take on: a Paper intro (a break after the Ink services), one full-screen poster
+ * (the first build in lib/site.ts: Har Apparels, the one in real use), then the other builds as short
  * linked rows on Ink, ending with the way into /work, where all four play in full. Default export, no props.
  */
 export default function Lineup() {

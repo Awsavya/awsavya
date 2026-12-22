@@ -12,7 +12,7 @@ const KEY = "awsavya-theme";
 const EVT = "awsavya-theme";
 const DEVICE = "(prefers-color-scheme: dark)";
 // The browser bar takes the page's ground: --paper and --ink in app/globals.css.
-const BAR = { light: "#F5F4F8", dark: "#15131C" } as const;
+const BAR = { light: "#F5F5F5", dark: "#141414" } as const;
 
 export function themeChoice(): ThemeChoice {
   try { const v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : "auto"; } catch { return "auto"; }

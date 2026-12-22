@@ -1,0 +1,50 @@
+/* KANKOTRI unit styles (/kankotri). Classes start with kk-. Shared classes and tokens come from chrome.css, pages.css
+   and globals.css: composed here, never redefined. The clips carry the page's only colour. */
+
+/* ================================================================== hero (Ink): the words beside one design */
+.kk-hero{ padding-block: var(--s-6); }
+.kk-hero__grid{ row-gap: var(--s-6); align-items: center; }
+.kk-hero__text{ grid-column: a1 / v; display: grid; row-gap: var(--s-4); }
+.kk-hero__gu{ display: block; margin-top: .3em; font-weight: 460; }
+.kk-hero__lede{ max-width: 40ch; }
+.kk-hero__price{ max-width: none; }
+.kk-act{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); }
+.kk-hero__clip{ grid-column: v / end; justify-self: end; margin: 0; width: min(100%, calc((100svh - var(--header-h) - 2 * var(--s-6) - 2.5rem) * 9 / 16)); }
+.kk-hero__cap{ margin-top: var(--s-2); }
+/* A phone's first screen has to hold the price and the WhatsApp button. */
+@media (max-width: 639px){
+  .kk-hero{ padding-block: var(--s-5) var(--s-7); }
+  .kk-hero__grid{ row-gap: var(--s-5); }
+  .kk-hero__text, .kk-hero__clip{ grid-column: a1 / end; }
+  .kk-hero__text{ row-gap: var(--s-3); }
+  .kk-hero__clip{ width: 100%; }
+  .kk-act{ flex-direction: column; align-items: flex-start; } /* one under the other, so the link can't drop when Archivo loads */
+}
+
+/* ================================================================== one clip, with its Play / Pause */
+.kk-clip{ position: relative; }
+.kk-clip__video{ width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--ink-2); }
+.kk-clip__btn{
+  position: absolute; left: 0; bottom: 0; min-width: 44px; min-height: 44px; padding: 0 var(--s-3); border: 0; border-radius: 0;
+  background: var(--ink); color: var(--paper); --focus: var(--paper); -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--d-1) linear;
+}
+.kk-clip__btn:focus-visible{ outline-offset: -6px; }
+@media (hover: hover){ .kk-clip__btn:hover{ background: var(--graphite); } }
+@media (pointer: coarse){ .kk-clip__btn{ min-height: 48px; } }
+
+/* ================================================================== the other designs: four across, two on tablets,
+   a sideways row on phones (the next one peeks in, so it reads as a row) */
+ul.kk-designs{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); } /* ul.: outranks the ul[class] reset */
+.kk-design{ display: grid; grid-template-rows: auto auto; align-content: start; row-gap: var(--s-2); }
+.kk-design__name{ margin-top: var(--s-2); }
+.kk-design__order{ justify-self: start; }
+@media (max-width: 1023px){ ul.kk-designs{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px){
+  ul.kk-designs{
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; column-gap: var(--s-3);
+    margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin); scroll-padding-inline: var(--margin);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .kk-design{ scroll-snap-align: start; }
+}

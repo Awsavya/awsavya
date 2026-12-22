@@ -138,12 +138,12 @@ html[data-theme="dark"] .skip-link{ background: var(--paper); color: var(--ink);
 }
 html[data-header-ground="silver"] .hdr{ --hdr-bg: var(--silver); --hdr-fg: var(--ink); --hdr-hair: var(--alloy); }
 html[data-header-ground="ink"] .hdr{ --hdr-bg: var(--ink); --hdr-fg: var(--paper); --hdr-hair: var(--ink-rule); --line: var(--mist); --focus: var(--stamp-lift); --btn-bg: var(--paper); --btn-fg: var(--ink); }
-html[data-header-ground="stamp"] .hdr{ --hdr-bg: var(--stamp); --hdr-fg: var(--paper); --hdr-hair: rgb(245 244 248 / .4); --line: var(--paper); --focus: var(--paper); --btn-bg: var(--paper); --btn-fg: var(--stamp); }
+html[data-header-ground="stamp"] .hdr{ --hdr-bg: var(--stamp); --hdr-fg: var(--paper); --hdr-hair: rgb(245 245 245 / .4); --line: var(--paper); --focus: var(--paper); --btn-bg: var(--paper); --btn-fg: var(--stamp); }
 /* Dark theme: the same grounds turned over (globals.css). */
 html[data-theme="dark"] .hdr{ --hdr-bg: var(--ink); --hdr-fg: var(--paper); --hdr-hair: var(--ink-rule); --line: var(--mist); --focus: var(--paper); --btn-bg: var(--paper); --btn-fg: var(--ink); }
 html[data-theme="dark"][data-header-ground="silver"] .hdr{ --hdr-bg: var(--ink-2); --hdr-hair: var(--ink-alloy); }
 html[data-theme="dark"][data-header-ground="ink"] .hdr{ --hdr-bg: var(--night); }
-html[data-theme="dark"][data-header-ground="stamp"] .hdr{ --hdr-bg: var(--paper); --hdr-fg: var(--ink); --hdr-hair: rgb(21 19 28 / .4); --line: var(--ink); --focus: var(--ink); --btn-bg: var(--ink); --btn-fg: var(--paper); }
+html[data-theme="dark"][data-header-ground="stamp"] .hdr{ --hdr-bg: var(--paper); --hdr-fg: var(--ink); --hdr-hair: rgb(20 20 20 / .4); --line: var(--ink); --focus: var(--ink); --btn-bg: var(--ink); --btn-fg: var(--paper); }
 .hdr ::selection{ background: var(--hdr-fg); color: var(--hdr-bg); }
 
 .hdr__wrap, .menu__top > .wrap{ height: 100%; }
@@ -160,7 +160,7 @@ html[data-theme="dark"][data-header-ground="stamp"] .hdr{ --hdr-bg: var(--paper)
 .hdr__mark:is(:focus-visible, :active) .logo__dim{ opacity: 1; }
 
 .hdr__nav{ display: none; grid-column: a4 / y; }
-.hdr__list{ display: flex; flex-wrap: wrap; column-gap: var(--s-4); }
+.hdr__list{ display: flex; column-gap: var(--s-3); white-space: nowrap; }
 .hdr__actions{ grid-column: a4 / end; justify-self: end; display: flex; align-items: center; gap: var(--s-2); }
 .hdr .btn{ min-height: 44px; }
 @media (pointer: coarse){ .hdr .btn{ min-height: 48px; } }
@@ -182,11 +182,13 @@ html[data-theme="dark"][data-header-ground="stamp"] .hdr{ --hdr-bg: var(--paper)
 .hdr__theme:is(:focus-visible, :active)::after{ transform: scaleX(1); }
 html:not([data-js]) .hdr__theme{ display: none; }
 @media (max-width: 639px){ .hdr__cta{ display: none; } }
+/* Four links need a column more than a4 leaves them until 1280px. */
 @media (min-width: 1024px){
-  .hdr__nav{ display: block; }
+  .hdr__nav{ display: block; grid-column: s / y; }
   .hdr__actions{ grid-column: y / end; }
   .hdr__menu{ display: none; }
 }
+@media (min-width: 1280px){ .hdr__nav{ grid-column: a4 / y; } }
 /* Over the home hero (components/home/GiantHero.tsx) the giant word flies up into the header and lands on its logo.
    ::before draws the header's ground and hairline, brought in by --giant-bar as the page moves under them, and the
    logo waits for the word (data-giant-logo). :has() so the first paint is right; no-JS and a failed boot keep the
@@ -219,6 +221,9 @@ html.menu-open{ overflow: hidden; }
 .menu__link{ font-size: var(--t-display); font-weight: 640; --wdth: 88; line-height: .98; letter-spacing: -.012em; --tap: 48px; }
 .menu__meta{ display: grid; justify-items: start; row-gap: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--hair); }
 .menu__email{ text-decoration: none; }
+/* WhatsApp and Instagram (ReachLinks) */
+.reach{ display: grid; justify-items: start; }
+.reach__key{ display: inline-block; min-width: 9.5em; }
 @media (min-width: 640px){ .menu__meta{ grid-column: a4 / end; } }
 
 /* ------------------------------------------------------------------ motion toggle: native radios as a segmented bar */
@@ -245,7 +250,8 @@ html.menu-open{ overflow: hidden; }
 /* ------------------------------------------------------------------ footer: Ink, one off-white end mark */
 .ftr{ padding-block: var(--s-8) var(--s-5); }
 .ftr__row{ row-gap: var(--s-6); align-items: start; }
-.ftr__email{ justify-self: start; font-size: var(--t-statement); font-weight: 460; --wdth: 100; line-height: 1.14; letter-spacing: -.012em; text-decoration: none; overflow-wrap: anywhere; }
+.ftr__reach{ display: grid; justify-items: start; row-gap: var(--s-4); }
+.ftr__email{ font-size: var(--t-statement); font-weight: 460; --wdth: 100; line-height: 1.14; letter-spacing: -.012em; text-decoration: none; overflow-wrap: anywhere; }
 .ftr__list{ display: grid; justify-items: start; }
 .ftr__meta{ display: grid; justify-items: start; row-gap: var(--s-4); }
 .ftr__sign{ margin-top: var(--s-8); padding-top: var(--s-3); border-top: 1px solid var(--hair); row-gap: var(--s-2); }
@@ -264,12 +270,12 @@ html[data-js][data-motion="off"]:not([data-js-failed]) .ftr-done:not([data-drawn
 .ftr-done[data-snap]{ transition: none !important; }
 :root:has([data-page="404"]) .ftr-done{ display: none; }
 @media (min-width: 640px){
-  .ftr__email{ grid-column: a1 / end; }
+  .ftr__reach{ grid-column: a1 / end; }
   .ftr__nav{ grid-column: a1 / a4; }
   .ftr__meta{ grid-column: a4 / end; }
 }
 @media (min-width: 1024px){
-  .ftr__email{ grid-column: a1 / a4; }
+  .ftr__reach{ grid-column: a1 / a4; }
   .ftr__nav{ grid-column: a4 / y; }
   .ftr__meta{ grid-column: y / end; }
 }
@@ -380,6 +386,6 @@ html.lenis, html.lenis body{ height: auto; }
 html[data-grid] body::after{
   content: ""; position: fixed; inset: 0 var(--margin); z-index: 1000; pointer-events: none;
   background: repeating-linear-gradient(to right,
-    rgb(21 19 28 / .07) 0 calc((100% - 6 * var(--gutter)) / 7),
+    rgb(20 20 20 / .07) 0 calc((100% - 6 * var(--gutter)) / 7),
     transparent calc((100% - 6 * var(--gutter)) / 7) calc((100% - 6 * var(--gutter)) / 7 + var(--gutter)));
 }

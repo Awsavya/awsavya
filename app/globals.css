@@ -4,10 +4,10 @@
 @property --wdth { syntax: "<number>"; inherits: true; initial-value: 100; }
 
 :root{
-  --paper:#F5F4F8; --sheet:#FCFBFE; --silver:#DEDCE5; --rule:#C9C6D2; --alloy:#A9A5B5; --graphite:#57536A;
-  --ink:#15131C; --ink-2:#24212E; --ink-rule:#36323F; --mist:#A19DAD;
-  --stamp:#15131C; --stamp-press:#24212E; --stamp-lift:#F5F4F8; /* no purple (owner decision): the accent is ink, off-white on dark */ --fault:#B3261E; --fault-lift:#FF8A80;
-  --night:#0C0B10; --ink-alloy:#4A4657; /* dark theme only: Ink sections sink to Night; hairlines on Ink 2 */
+  --paper:#F5F5F5; --sheet:#FCFCFC; --silver:#DDDDDD; --rule:#C8C8C8; --alloy:#A7A7A7; --graphite:#565656;
+  --ink:#141414; --ink-2:#222222; --ink-rule:#343434; --mist:#9F9F9F;
+  --stamp:#141414; --stamp-press:#222222; --stamp-lift:#F5F5F5; /* no purple (owner decision): the accent is ink, off-white on dark */ --fault:#B3261E; --fault-lift:#FF8A80;
+  --night:#0B0B0B; --ink-alloy:#484848; /* dark theme only: Ink sections sink to Night; hairlines on Ink 2 */
   --font-sans: var(--font-archivo), Arial, sans-serif; --font-data: var(--font-martian), ui-monospace, monospace;
   --t-display: clamp(2.25rem, 1.2rem + 3.6vw, 5rem); --t-statement: clamp(1.375rem, .95rem + 1.75vw, 2.625rem);
   --t-body: clamp(1.0625rem, 1rem + .25vw, 1.25rem); --t-small: .9375rem;
@@ -49,7 +49,7 @@ a{ color: inherit; text-decoration-thickness: .08em; text-underline-offset: .18e
 [data-ground="paper"]{ --bg:var(--paper); --fg:var(--ink); --fg-2:var(--graphite); --hair:var(--rule); --line:var(--graphite); --accent:var(--stamp); --focus:var(--stamp); --btn-bg:var(--ink); --btn-fg:var(--paper); }
 [data-ground="silver"]{ --bg:var(--silver); --fg:var(--ink); --fg-2:var(--graphite); --hair:var(--alloy); --line:var(--graphite); --accent:var(--stamp); --focus:var(--stamp); --btn-bg:var(--ink); --btn-fg:var(--paper); }
 [data-ground="ink"]{ --bg:var(--ink); --fg:var(--paper); --fg-2:var(--mist); --hair:var(--ink-rule); --line:var(--mist); --accent:var(--stamp-lift); --focus:var(--stamp-lift); --btn-bg:var(--paper); --btn-fg:var(--ink); }
-[data-ground="stamp"]{ --bg:var(--stamp); --fg:var(--paper); --fg-2:var(--paper); --hair:rgb(245 244 248 / .4); --line:var(--paper); --accent:var(--paper); --focus:var(--paper); --btn-bg:var(--paper); --btn-fg:var(--stamp); }
+[data-ground="stamp"]{ --bg:var(--stamp); --fg:var(--paper); --fg-2:var(--paper); --hair:rgb(245 245 245 / .4); --line:var(--paper); --accent:var(--paper); --focus:var(--paper); --btn-bg:var(--paper); --btn-fg:var(--stamp); }
 
 /* Focus: never animated, never removed (except the programmatic H1 target after a route change). */
 :focus-visible{ outline: 3px solid var(--focus, var(--stamp)); outline-offset: 3px; }
@@ -71,7 +71,7 @@ html[data-theme="dark"]{
 html[data-theme="dark"] [data-ground="paper"]{ --bg:var(--ink); --fg:var(--paper); --fg-2:var(--mist); --hair:var(--ink-rule); --line:var(--mist); --accent:var(--paper); --focus:var(--paper); --btn-bg:var(--paper); --btn-fg:var(--ink); }
 html[data-theme="dark"] [data-ground="silver"]{ --bg:var(--ink-2); --fg:var(--paper); --fg-2:var(--mist); --hair:var(--ink-alloy); --line:var(--mist); --accent:var(--paper); --focus:var(--paper); --btn-bg:var(--paper); --btn-fg:var(--ink); }
 html[data-theme="dark"] [data-ground="ink"]{ --bg:var(--night); --fg:var(--paper); --fg-2:var(--mist); --hair:var(--ink-rule); --line:var(--mist); --accent:var(--paper); --focus:var(--paper); --btn-bg:var(--paper); --btn-fg:var(--ink); }
-html[data-theme="dark"] [data-ground="stamp"]{ --bg:var(--paper); --fg:var(--ink); --fg-2:var(--ink); --hair:rgb(21 19 28 / .4); --line:var(--ink); --accent:var(--ink); --focus:var(--ink); --btn-bg:var(--ink); --btn-fg:var(--paper); }
+html[data-theme="dark"] [data-ground="stamp"]{ --bg:var(--paper); --fg:var(--ink); --fg-2:var(--ink); --hair:rgb(20 20 20 / .4); --line:var(--ink); --accent:var(--ink); --focus:var(--ink); --btn-bg:var(--ink); --btn-fg:var(--paper); }
 html[data-theme="dark"] ::selection{ background: var(--paper); color: var(--ink); }
 html[data-theme="dark"] [data-ground="stamp"] ::selection{ background: var(--ink); color: var(--paper); }
 

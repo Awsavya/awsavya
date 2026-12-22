@@ -3,18 +3,18 @@ import { breadcrumbList, pageMetadata } from "@/lib/meta";
 import { JsonLd } from "@/components/chrome/JsonLd";
 import { CloseRow } from "@/components/chrome/CloseRow";
 import { FitText } from "@/components/chrome/FitText";
+import { OfferBand } from "@/components/chrome/OfferBand";
 import { Page } from "@/components/chrome/Page";
 import { Section } from "@/components/chrome/Section";
-import { KeypostBand } from "@/components/instagram/KeypostBand";
 import { CrossReference } from "@/components/pages/CrossReference";
 import { ServiceRows } from "@/components/pages/ServiceRows";
-import { pageMeta, servicesPage } from "@/lib/site";
+import { kankotri, keypost, pageMeta, servicesPage } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({ ...pageMeta.services, path: "/services" });
 
 const [l1, l2] = servicesPage.h1Lines;
 
-// Paper poster → Silver rows, then the Keypost row → Paper cross-reference → Silver close. Light 80%.
+// Paper poster → Silver rows, then the Kankotri and Keypost rows → Paper cross-reference → Silver close. Light 80%.
 export default function Services() {
   return (
     <Page id="services">
@@ -26,7 +26,8 @@ export default function Services() {
       </Section>
       <Section ground="silver" className="pg-srows-sec">
         <ServiceRows />
-        <KeypostBand />
+        <OfferBand label={kankotri.bandKey} name={kankotri.name} href="/kankotri" line={kankotri.bandLine} />
+        <OfferBand label={keypost.bandKey} name={keypost.name} href="/instagram" line={keypost.bandLine} />
       </Section>
       <Section ground="paper" labelledBy="xref-title">
         <div className="grid7 pg-block">

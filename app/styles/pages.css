@@ -128,6 +128,16 @@ html[data-motion="off"] .pg-srow__nm{ --wdth: 88 !important; }
 .pg-next__link{ --tap: 48px; }
 @media (max-width: 1023px){ .pg-next__key, .pg-next__line{ grid-column: a1 / end; } }
 
+/* the ways in to Kankotri and Keypost (OfferBand): ruled rows at the end of Home's What we take on and of the
+   Services rows. Laid out like Next service. */
+.pg-band{ row-gap: var(--s-2); align-items: baseline; margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--hair); }
+.pg-band + .pg-band{ margin-top: var(--s-5); }
+.pg-band__key{ grid-column: a1 / a4; }
+.pg-band__name, .pg-band__line{ grid-column: a4 / end; }
+.pg-band__link{ --tap: 48px; }
+@media (max-width: 1023px){ .pg-band__key, .pg-band__name{ grid-column: a1 / end; } }
+@media (max-width: 639px){ .pg-band__line{ grid-column: a1 / end; } }
+
 /* ------------------------------------------------------------------ about: V × Y hero */
 .pg-vy-h1{ display: block; }
 .pg-vy{ position: relative; display: block; }
@@ -186,6 +196,7 @@ html[data-theme="dark"] .pg-vy__small > .pg-vy__ch{ color: var(--graphite); }
 @media (max-width: 639px){ .pg-aside{ grid-column: a1 / end; } }
 /* What happens next: three numbered steps, the email and privacy line after them. */
 .pg-next__title{ margin-bottom: var(--s-3); }
+.pg-aside .reach{ margin-bottom: var(--s-4); }
 ol.pg-next{ display: grid; row-gap: var(--s-2); margin-bottom: var(--s-4); counter-reset: pg-next; } /* ol.: outranks the ol[class] reset */
 .pg-next__step{ position: relative; padding-left: 3ch; counter-increment: pg-next; }
 .pg-next__step::before{ content: counter(pg-next); position: absolute; left: 0; font-family: var(--font-data); font-variant-numeric: tabular-nums; color: var(--fg-2); }

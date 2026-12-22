@@ -2,18 +2,22 @@ import { cta, footer, nav, site } from "@/lib/site";
 import { DeliverLink } from "./DeliverLink";
 import { FooterEndMark } from "./FooterEndMark";
 import { MotionToggle } from "./MotionToggle";
+import { ReachLinks } from "./ReachLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
 const LETTERS = Array.from(site.name);
 
-/** Ink. Email, links, the Motion and Theme toggles, then the grid signs off: A W S A V Y A, one letter per column, and the end mark. */
+/** Ink. Email, WhatsApp and Instagram, links, the Motion and Theme toggles, then the grid signs off: A W S A V Y A, one letter per column, and the end mark. */
 export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="ftr" data-ground="ink" style={{ viewTransitionName: "site-footer" }}>
       <div className="wrap">
         <div className="grid7 ftr__row">
-          <a className="ftr__email" href={`mailto:${site.email}`}><span className="widen" data-text={site.email}>{site.email}</span></a>
+          <div className="ftr__reach">
+            <a className="ftr__email" href={`mailto:${site.email}`}><span className="widen" data-text={site.email}>{site.email}</span></a>
+            <ReachLinks />
+          </div>
           <nav className="ftr__nav" aria-label="Footer">
             <ul className="ftr__list">
               {[...nav, cta].map(item => (

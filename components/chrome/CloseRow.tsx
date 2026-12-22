@@ -1,10 +1,10 @@
-import { closeRow } from "@/lib/site";
-import { BarLink } from "./Bar";
+import { closeRow, reach, whatsappLink } from "@/lib/site";
+import { BarLink, BarOut } from "./Bar";
 import { Section } from "./Section";
 
 /**
  * The ask that ends every page except Contact and 404: the page's last display-size line. No flood:
- * the footer's end mark is the one "done". The email follows straight after, in the footer.
+ * the footer's end mark is the one "done". The email, WhatsApp and Instagram follow straight after, in the footer.
  */
 export function CloseRow({ ground }: { ground?: "paper" | "silver" }) {
   return (
@@ -14,6 +14,7 @@ export function CloseRow({ ground }: { ground?: "paper" | "silver" }) {
         <p className="t-body close__body">{closeRow.body}</p>
         <div className="close__actions">
           <BarLink href="/contact">{closeRow.button}</BarLink>
+          <BarOut href={whatsappLink(reach.hello)} tone="line">{reach.whatsappUs}</BarOut>
         </div>
       </div>
     </Section>

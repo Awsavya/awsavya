@@ -3,6 +3,7 @@ import { breadcrumbList, pageMetadata } from "@/lib/meta";
 import { JsonLd } from "@/components/chrome/JsonLd";
 import { DeliverLink } from "@/components/chrome/DeliverLink";
 import { FitText } from "@/components/chrome/FitText";
+import { ReachLinks } from "@/components/chrome/ReachLinks";
 import { Page } from "@/components/chrome/Page";
 import { Section } from "@/components/chrome/Section";
 import { BriefForm } from "@/components/pages/BriefForm";
@@ -28,6 +29,8 @@ export default function Contact() {
             <ol className="pg-next">
               {contact.next.map(step => <li key={step} className="t-small pg-next__step">{step}</li>)}
             </ol>
+            <h2 className="t-label pg-next__title">{contact.reachTitle}</h2>
+            <ReachLinks />
             <p className="t-small fg-2">
               {asideLead}<a className="inline-link" href={`mailto:${site.email}`}>{site.email}</a>{asideTail}{" "}
               {contact.privacyLead} <DeliverLink href="/privacy" className="inline-link">{contact.privacyLink}</DeliverLink>.

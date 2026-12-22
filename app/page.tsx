@@ -9,7 +9,7 @@ import TakeOn from "@/components/home/TakeOn";
 import VYTeaser from "@/components/home/VYTeaser";
 import Lineup from "@/components/work/Lineup";
 import { pageMetadata } from "@/lib/meta";
-import { cta, home, site } from "@/lib/site";
+import { cta, home, kankotri, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({ description: site.description, path: "/" });
 
@@ -41,6 +41,8 @@ export default function Home() {
           {/* The page's one primary action, in the first screen, and the proof one step away. */}
           <div className="home-hero__act">
             <BarLink href={cta.href}>{cta.label}</BarLink>
+            {/* The kankotri reels send people to the home page, so the way on is in its first screen. */}
+            <BarLink href="/kankotri" tone="line">{kankotri.homeLink}</BarLink>
             <DeliverLink href="/work" className="bar-link t-label">{home.buildsLink}</DeliverLink>
           </div>
         </div>

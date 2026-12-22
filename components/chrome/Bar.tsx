@@ -13,6 +13,15 @@ export function BarLink({ href, children, tone, className }: { href: string; chi
   );
 }
 
+/** The same solid bar for a link that leaves the site (WhatsApp). It opens in a new tab, so the page stays put. */
+export function BarOut({ href, children, tone, className }: { href: string; children: string; tone?: "solid" | "line"; className?: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" className={cls(tone, className)}>
+      <span className="btn__label" data-text={children}>{children}</span>
+    </a>
+  );
+}
+
 /** The same bar as a <button>. Pass aria-disabled (not disabled) while busy, so focus stays put. */
 export function BarButton({ label, tone, className, type = "button", ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string; tone?: "solid" | "line" }) {
   return (

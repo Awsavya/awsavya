@@ -345,6 +345,19 @@ html[data-theme="dark"] .work-device{ border: 1px solid var(--ink-alloy); }
   .work-har__stage{ min-height: 3.5em; padding-block: .4em; }
   .work-har__name{ font-size: 1.25em; }
 }
+/* the poster on a phone: four stages and the button have to fit, so each stage keeps its name and flag only */
+@container work-device (max-width: 215px){
+  .work-har__key, .work-har__roll, .work-har__who{ display: none; }
+  .work-har__stage{ min-height: 2.7em; grid-template-rows: auto; grid-template-areas: "bar name flag"; }
+}
+@container work-device (max-width: 185px){
+  .work-har__flag{ display: none; } /* the fill says which stage is now, the bar which are done */
+  .work-har__stage{ grid-template-columns: .5em minmax(0, 1fr); grid-template-areas: "bar name"; }
+}
+@container work-device (max-width: 145px){
+  .work-har{ font-size: .8em; }
+  .work-har__batch{ display: none; }
+}
 /* ================================================================== DONE stamp placement: on the device's lower-left corner */
 .stamp.work-stamp{ position: absolute; z-index: 3; bottom: 18%; right: calc(100% - .6em); }
 /* each screen has a quiet patch for the stamp in its final state */
@@ -469,6 +482,12 @@ html[data-theme="dark"] .work-device{ border: 1px solid var(--ink-alloy); }
 .work-tangle__grid{ row-gap: var(--s-6); }
 .work-tangle__q{ grid-column: a1 / v; }
 .work-tangle__body{ grid-column: a4 / end; }
+
+.work-real{ border-top: 1px solid var(--hair); } /* Paper after Paper, as .work-built */
+.work-real__note{ margin-top: var(--s-4); max-width: 52ch; }
+.work-real__shot{ margin-top: var(--s-6); row-gap: var(--s-3); align-items: start; }
+.work-real__img{ grid-row: 1; grid-column: a4 / end; width: 100%; height: auto; border: 1px solid var(--line); }
+.work-real__cap{ grid-row: 1; grid-column: a1 / a4; max-width: 30ch; padding-right: var(--gutter); }
 
 .work-moves__title{ margin-bottom: var(--s-6); }
 .work-long{ align-items: start; }
@@ -635,6 +654,8 @@ html[data-theme="dark"] .work-meter{ background: var(--hair); }
   .work-built__name, .work-built__use, .work-poster__more{ grid-column: a1 / end; }
   .work-intro__title, .work-intro__lead{ grid-row: auto; padding-right: 0; }
   .work-facts{ grid-template-columns: minmax(0, 1fr); }
+  .work-real__img, .work-real__cap{ grid-column: a1 / end; }
+  .work-real__cap{ grid-row: 2; max-width: none; padding-right: 0; }
 
   /* posters: name, rail strip, device (fills what is left), captions */
   .work-poster__wrap{ display: flex; flex-direction: column; padding-block: var(--s-3) var(--s-4); }

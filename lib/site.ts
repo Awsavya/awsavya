@@ -8,21 +8,32 @@ export type ServiceSlug = "mobile-apps" | "websites-and-web-platforms" | "custom
 export const site = {
   name: "AWSAVYA",
   email: "hello@awsavya.in",
+  // Confirmed by the owners, December 2026. The number is public on purpose: it is how people order a kankotri.
+  whatsapp: { number: "918849721477", display: "+91 88497 21477" },
+  instagram: { handle: "@awsavya.in", url: "https://www.instagram.com/awsavya.in/" },
   // Fixed, as on the classic site: canonicals, sitemap and structured data always name the production address,
   // whatever environment the build runs in (previews included).
   url: "https://www.awsavya.in",
-  updated: "2026-11-21", // sitemap lastModified: the day this edition went live. Bump it when pages change.
+  updated: "2026-12-22", // sitemap lastModified: the day this edition went live. Bump it when pages change.
   title: "AWSAVYA — mobile apps, websites, custom software and applied AI",
   // The definitional sentence: kept under 160 characters so search results show it whole.
   description: "AWSAVYA is Vivek and Yash’s two-person studio. We design and build mobile apps, websites, custom software, and applied AI and automation.",
   alternateName: ["awsavya.in"], // Google's site-name docs: the lowercase domain as the last alternate
   // Official profiles only, each one linking back to the site. Add LinkedIn and others when they exist.
-  sameAs: ["https://github.com/Awsavya"],
+  sameAs: ["https://github.com/Awsavya", "https://www.instagram.com/awsavya.in/"],
+} as const;
+
+/** A WhatsApp chat with us, with the first message already typed. */
+export const whatsappLink = (text: string) => `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
+export const reach = {
+  whatsapp: "WhatsApp", instagram: "Instagram", whatsappUs: "WhatsApp us",
+  hello: "Hello AWSAVYA, I found you on your website.",
 } as const;
 
 export const nav = [
   { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
+  { label: "Kankotri", href: "/kankotri" },
   { label: "About", href: "/about" },
 ] as const;
 export const cta = { label: "Start a brief", href: "/contact" } as const;
@@ -35,6 +46,8 @@ export const founders: readonly Founder[] = [
 
 export type ProjectState = { key: string; label: string; line: string };
 export type StackItem = { name: string; usedFor: string };
+/** A real screenshot in public/work, filled with sample data only: never a real person, factory or order. */
+export type Shot = { src: string; width: number; height: number; alt: string; caption: string };
 export type Project = {
   slug: ProjectSlug; name: string; label: "Built project"; platform: string; frame: "android" | "browser";
   // Set only where the owners have confirmed the build is in real use (Har Apparels: in use at the plant, confirmed
@@ -42,9 +55,41 @@ export type Project = {
   inUse: "In use" | null;
   lineupGround: Ground; endWord: string; oneLine: string; caption: string; question: string; tangle: string;
   states: readonly ProjectState[]; stack: readonly StackItem[]; services: readonly ServiceSlug[];
+  repo?: string; // public code, linked only once the owners have read it through and agreed to show it
+  real?: { note: string; shots: readonly Shot[] };
 };
 
+// Har Apparels leads: it is the one in real use. The first build gets the full-screen poster on Home.
 export const projects: readonly Project[] = [
+  {
+    slug: "har-apparels", name: "Har Apparels", label: "Built project", platform: "App and website · Flutter, Django", frame: "android", inUse: "In use",
+    lineupGround: "silver", endWord: "Tracked",
+    oneLine: "Factory software in use at a denim manufacturing plant, as a Flutter app and a Django website. It follows the fabric from the rolls that arrive to the pieces each worker makes, and what they’re paid.",
+    caption: "Factory software in use at a denim manufacturing plant: a Flutter app and a Django website. Built project.",
+    question: "Where is this lot?",
+    tangle: "In a garment factory, the fabric that arrives, the metres cut and the pieces each worker makes are easy to lose track of in paper registers, and wages are worked out from them. Har Apparels keeps all of it in one system, on the website and in the app, and each worker can see their own entries.",
+    states: [
+      { key: "inward", label: "Inward", line: "Fabric arrives on a challan and is logged roll by roll, in metres." },
+      { key: "cutting", label: "Cutting", line: "A cutting job card records the rolls and metres used, the size ratio and deductions such as damage and wastage." },
+      { key: "production", label: "Production", line: "Each worker’s work is entered by operation: the pieces made and the rate per piece." },
+      { key: "payments", label: "Payments", line: "Wages follow from the work entries, with payments, receipts and reports as PDF or Excel." },
+    ],
+    stack: [
+      { name: "Flutter (Dart)", usedFor: "The Android app." },
+      { name: "Django and HTMX", usedFor: "The website, and the server behind the app." },
+      { name: "Django REST Framework, JWT", usedFor: "The API the app signs in to and works through." },
+      { name: "SQLite", usedFor: "The factory’s records." },
+      { name: "PDF and Excel export", usedFor: "Reports, ledgers and payment receipts." },
+    ],
+    services: ["mobile-apps", "websites-and-web-platforms", "custom-software"],
+    real: {
+      note: "Screenshots of the website itself, filled with sample data. The factory’s own records aren’t shown.",
+      shots: [
+        { src: "/work/har-lot.webp", width: 1600, height: 1000, caption: "One lot: the pieces ordered, the stitching cost per piece and what was cut in each size.", alt: "Har Apparels’ page for a sample lot: total pieces, stitching cost, cost per piece, and a bar chart of the pieces cut in each size." },
+        { src: "/work/har-worker.webp", width: 1600, height: 1000, caption: "One worker’s ledger: what they’ve earned, what they’ve been paid and what’s still due.", alt: "Har Apparels’ ledger for a sample worker: total earned, paid and pending, above a dated list of work entries and payments." },
+      ],
+    },
+  },
   {
     slug: "tripsplit", name: "TripSplit", label: "Built project", platform: "Android · offline-first", frame: "android", inUse: null,
     lineupGround: "ink", endWord: "Settled",
@@ -65,6 +110,7 @@ export const projects: readonly Project[] = [
       { name: "Coroutines", usedFor: "Background work, off the main thread." },
     ],
     services: ["mobile-apps"],
+    repo: "https://github.com/vyom027/TripSplit",
   },
   {
     slug: "build2buzz", name: "Build2Buzz", label: "Built project", platform: "Local AI app · Python", frame: "browser", inUse: null,
@@ -87,28 +133,13 @@ export const projects: readonly Project[] = [
       { name: "LinkedIn REST API", usedFor: "Publishes a post once it’s approved." },
     ],
     services: ["applied-ai-and-automation"],
-  },
-  {
-    slug: "har-apparels", name: "Har Apparels", label: "Built project", platform: "App and website · Flutter, Django", frame: "android", inUse: "In use",
-    lineupGround: "silver", endWord: "Tracked",
-    oneLine: "Factory software in use at a denim manufacturing plant, as a Flutter app and a Django website. It follows the fabric from the rolls that arrive to the pieces each worker makes, and what they’re paid.",
-    caption: "Factory software in use at a denim manufacturing plant: a Flutter app and a Django website. Built project.",
-    question: "Where is this lot?",
-    tangle: "In a garment factory, the fabric that arrives, the metres cut and the pieces each worker makes are easy to lose track of in paper registers, and wages are worked out from them. Har Apparels keeps all of it in one system, on the website and in the app, and each worker can see their own entries.",
-    states: [
-      { key: "inward", label: "Inward", line: "Fabric arrives on a challan and is logged roll by roll, in metres." },
-      { key: "cutting", label: "Cutting", line: "A cutting job card records the rolls and metres used, the size ratio and deductions such as damage and wastage." },
-      { key: "production", label: "Production", line: "Each worker’s work is entered by operation: the pieces made and the rate per piece." },
-      { key: "payments", label: "Payments", line: "Wages follow from the work entries, with payments, receipts and reports as PDF or Excel." },
-    ],
-    stack: [
-      { name: "Flutter (Dart)", usedFor: "The Android app." },
-      { name: "Django and HTMX", usedFor: "The website, and the server behind the app." },
-      { name: "Django REST Framework, JWT", usedFor: "The API the app signs in to and works through." },
-      { name: "SQLite", usedFor: "The factory’s records." },
-      { name: "PDF and Excel export", usedFor: "Reports, ledgers and payment receipts." },
-    ],
-    services: ["mobile-apps", "websites-and-web-platforms", "custom-software"],
+    repo: "https://github.com/gosaiyash/Build2Buzz",
+    real: {
+      note: "A screenshot of the app itself, shown without colour. It’s drafting a post about Build2Buzz from Build2Buzz’s own README.",
+      shots: [
+        { src: "/work/build2buzz-editor.webp", width: 1600, height: 752, caption: "The review screen: the draft on the left, and the README sections it used on the right.", alt: "Build2Buzz’s post editor: a LinkedIn draft beside a Supporting evidence list naming two README sections, above buttons to save, validate and approve the post." },
+      ],
+    },
   },
   {
     slug: "quicklycart", name: "QuicklyCart", label: "Built project", platform: "Web platform · Django", frame: "browser", inUse: null,
@@ -131,6 +162,13 @@ export const projects: readonly Project[] = [
       { name: "Email one-time codes", usedFor: "Confirm a new account’s email address." },
     ],
     services: ["websites-and-web-platforms", "custom-software"],
+    real: {
+      note: "Screenshots of the platform itself, filled with sample data.",
+      shots: [
+        { src: "/work/quicklycart-shop.webp", width: 1600, height: 1000, caption: "The customer’s side: browse by category and add to the cart.", alt: "QuicklyCart’s shop: a row of categories above a grid of sample groceries, each with a price and Add to Cart and Buy Now buttons." },
+        { src: "/work/quicklycart-store.webp", width: 1600, height: 1000, caption: "The store’s side: every order, and the state it’s in.", alt: "QuicklyCart’s seller panel: a table of sample orders with the customer, the items and a status menu for each." },
+      ],
+    },
   },
 ];
 export const projectBySlug = (slug: string) => projects.find(p => p.slug === slug);
@@ -220,7 +258,7 @@ export const home = {
   // The hero's second link, beside Start a brief: the proof, one step away.
   buildsLink: "See the four builds",
   lineupTitle: "Four builds. All ours.",
-  lineupStatement: "No client logos yet. These are four products we designed and built ourselves, redrawn here in code with sample data.",
+  lineupStatement: "No client logos yet. These are four products we designed and built ourselves, and one is in use at a denim manufacturing plant. They’re redrawn here in code with sample data.",
   lineupMore: "How each one works",
   moreBuildsTitle: "Three more builds",
   takeOnTitle: "What we take on.", takeOnMore: "All four services",
@@ -230,9 +268,10 @@ export const home = {
 
 export const work = {
   h1: "Four builds.",
-  statement: "A trip app, factory software, an AI drafting app and a commerce platform. Designed and built by us, shown with sample data.",
+  statement: "Factory software, a trip app, an AI drafting app and a commerce platform. Designed and built by us, shown with sample data.",
   label: "Built project · not client work",
-  facts: { platform: "Platform", stack: "Stack", builtBy: "Built by", status: "Status" },
+  facts: { platform: "Platform", stack: "Stack", builtBy: "Built by", status: "Status", code: "Code" },
+  repoLink: "Read it on GitHub", realTitle: "The real thing.",
   builtBy: "Vivek and Yash", status: "Built project · not client work",
   statesTitle: (endWord: string) => `How it gets to ${endWord.toLowerCase()}`,
   tryTitle: {
@@ -240,7 +279,7 @@ export const work = {
   } satisfies Record<ProjectSlug, string>,
   tryNote: "Sample data. A simplified version of the idea, not the app’s production code.",
   builtWithTitle: "Stack",
-  real: "What’s real here: the product, its stack and the way it works. What isn’t: every name, number and order on this page. That’s sample data, redrawn in code.",
+  real: "What’s real here: the product, its stack and the way it works. What isn’t: the names, numbers and orders in the previews. They’re sample data, redrawn in code.",
   screenNote: "Interface redrawn in code for this site. Not a screenshot. Sample data.",
   next: "Next build", proofLink: (name: string) => `See how ${name} works`,
 } as const;
@@ -287,6 +326,62 @@ export const keypost = {
   ],
 } as const;
 
+// Video kankotris (/kankotri): wedding invitations made as short videos. The clips in public/kankotri are cut from our
+// own films. The family agreed to their names being shown and nothing else, so no clip, still or line of copy here may
+// show their date, family names, venue, address or phone numbers. "From ₹1,999" is the owners' price (December 2026).
+// Never promise a delivery time: it is agreed per order.
+export const kankotri = {
+  name: "Kankotri",
+  label: "Video kankotri · for weddings",
+  statement: "Your kankotri, as a video.",
+  gujarati: "તમારી કંકોત્રી, હવે વીડિયોમાં.",
+  lede: "Your names, your family and your dates, in Gujarati and English, set to music and ready to send on WhatsApp.",
+  price: "From ₹1,999", priceFrom: 1999,
+  order: "Order on WhatsApp", designsLink: "See the designs",
+  message: "Hello AWSAVYA, I’d like a video kankotri for a wedding.",
+  messageFor: (design: string) => `Hello AWSAVYA, I’d like a video kankotri for a wedding. I like the ${design} design.`,
+  // The way in from Home (its first screen, and under What we take on) and Services.
+  homeLink: "Wedding kankotris",
+  bandKey: "For weddings",
+  bandLine: "Your kankotri as a video, in Gujarati and English, ready to send on WhatsApp. From ₹1,999.",
+  play: "Play", pause: "Pause", orderThis: "Order this one",
+  designsTitle: "Pick a design.",
+  // The first one leads the page; the others follow under designsTitle.
+  designs: [
+    { slug: "haveli-toran", name: "Haveli Toran", tag: null, line: "A sandstone arch under a marigold toran, where the words write themselves in.", alt: "Video: a carved sandstone arch hung with marigold garlands and brass bells. Ganesha appears, then the names Drashti and Parth write themselves in." },
+    { slug: "card-3d", name: "3D card", tag: "Made for a real wedding", line: "Ganesha is drawn line by line, then the card opens and its pages turn in one continuous shot.", alt: "Video: gold light draws Ganesha on a cream card, then the names Drashti weds Parth appear on its cover." },
+    { slug: "navy-gold", name: "Navy and gold", tag: null, line: "A white arch between navy curtains, with gold mandalas and the couple.", alt: "Video: a white arch on a navy ground with gold mandalas. Ganesha appears, then the names Drashti and Parth above a drawn bride and groom." },
+    { slug: "mandir-bells", name: "Mandir Bells", tag: null, line: "Red velvet, brass temple bells and a carved ivory frame. Each page turns as the bell rings.", alt: "Video: a carved ivory frame with a lotus on red velvet, under brass bells. Ganesha and a prayer appear inside it." },
+    { slug: "resham-scroll", name: "Resham Scroll", tag: null, line: "A maroon silk scroll that unrolls one page at a time.", alt: "Video: a maroon silk scroll unrolls inside a cream arch and shows a golden Ganesha and a prayer." },
+  ],
+  designsNote: "These are the openings, without sound. The names are shown with the family’s permission; their date, family and venue are left out.",
+  getTitle: "What you get.",
+  get: [
+    { title: "Every line of your card.", body: "Names, family, each ceremony with its date and time, and the venue." },
+    { title: "Gujarati and English.", body: "Both on the same kankotri, so everyone you invite can read it." },
+    { title: "Made for a phone.", body: "An upright video of under a minute that fills the screen, for WhatsApp chats and status." },
+    { title: "Set to music.", body: "The pages turn in time with it." },
+    { title: "Checked by you first.", body: "You read every name, date and time before we make the final video." },
+  ],
+  howTitle: "How to order.",
+  how: [
+    { title: "Pick a design.", body: "Message us on WhatsApp with the one you like and your wedding date. We’ll tell you the exact price and when it will be ready." },
+    { title: "Send your card.", body: "A photo of the printed kankotri is enough. No printed card? Type the details in the chat." },
+    { title: "Check it, then share it.", body: "You check the text first. Then we send you the finished video." },
+  ],
+  faqTitle: "Questions about kankotris.",
+  faq: [
+    { q: "What does it cost?", a: "From ₹1,999. Tell us the design you like and we’ll give you the exact price before we start." },
+    { q: "How long does it take?", a: "It depends on the design. Send us your wedding date and we’ll agree a delivery date before we start." },
+    { q: "Can I get a PDF as well?", a: "Yes. Ask for it when you order." },
+    { q: "Can you work from our printed card?", a: "Yes. Send a photo of it on WhatsApp and we’ll take the wording from there. You check it before we make the video." },
+    { q: "Will you show our kankotri to other people?", a: "Only if you say yes, and only the parts you agree to." },
+  ],
+  closeTitle: "Wedding coming up?",
+  closeBody: "Message us the date and the design you like.",
+} as const;
+export type KankotriDesign = (typeof kankotri.designs)[number];
+
 export const servicesPage = {
   h1Lines: ["What we", "take on."],
   statement: "Four kinds of work. Each one is backed by something we built.",
@@ -318,9 +413,9 @@ export const about = {
     { q: "What is AWSAVYA?", a: "AWSAVYA is a two-person software studio run by Vivek and Yash. We design and build mobile apps, websites and web platforms, custom software, and applied AI and automation." },
     { q: "What does the name AWSAVYA mean?", a: "AWSAVYA brings together Apps, Web, Software, Artificial Intelligence and Automation. The V and Y in the name stand for the founders, Vivek and Yash." },
     { q: "Who will I work with?", a: "Vivek and Yash. You talk to the two people who scope, design and build the work, with no account managers in between." },
-    { q: "What has AWSAVYA built?", a: "Four products of our own: TripSplit, an offline-first Android app for group expenses; Build2Buzz, an AI app that drafts LinkedIn posts from a project’s README and live demo for a person to approve; Har Apparels, factory software in use at a denim manufacturing plant, as a Flutter app and a Django website; and QuicklyCart, a local commerce web platform. They are built projects, not client work, and the previews on this site use sample data." },
+    { q: "What has AWSAVYA built?", a: "Four products of our own: Har Apparels, factory software in use at a denim manufacturing plant, as a Flutter app and a Django website; TripSplit, an offline-first Android app for group expenses; Build2Buzz, an AI app that drafts LinkedIn posts from a project’s README and live demo for a person to approve; and QuicklyCart, a local commerce web platform. They are built projects, not client work, and the previews on this site use sample data." },
     { q: "How long does a first project take?", a: "As an indicative estimate: an architecture sprint of about 1–2 weeks, then a focused MVP of about 3–6 weeks. Larger products take about 8–12 weeks or longer. Schedules are confirmed after scoping." },
-    { q: "How do I start a project with AWSAVYA?", a: "Send a brief from the contact page, or write to hello@awsavya.in. One of us replies." },
+    { q: "How do I start a project with AWSAVYA?", a: "Send a brief from the contact page, write to hello@awsavya.in, or message us on WhatsApp. One of us replies." },
   ],
 } as const;
 export const phases = [
@@ -341,6 +436,7 @@ export const contact = {
     "A first project usually starts with an architecture sprint of about 1–2 weeks: a feasibility check, an interactive prototype and a plan.",
     "At handover you get the project’s code and documentation, under the terms of the project agreement.",
   ],
+  reachTitle: "Or message us",
   privacyLead: "We use what you send only to reply and to scope the work.", privacyLink: "How we handle it",
   name: "Your name", email: "Email", kind: "What kind of work?",
   chips: ["Mobile app", "Website or web platform", "Custom software", "AI or automation", "Not sure yet"],
@@ -389,28 +485,29 @@ export const footer = {
 } as const;
 
 // Matches what the site actually does: the brief form's fields, sent from the browser to Web3Forms and on to
-// the Gmail inbox (components/pages/BriefForm.tsx), email to hello@awsavya.in hosted at NevTan, two
+// the Gmail inbox (components/pages/BriefForm.tsx), email to hello@awsavya.in hosted at NevTan, messages people
+// send us on WhatsApp and Instagram (the site only links to both and loads nothing from either), two
 // localStorage keys (the Motion and Theme choices) and one sessionStorage key (an unsent brief draft). Update this
 // if any of those change, including when briefs move off Gmail.
 export const privacy = {
   h1: "Privacy.",
-  statement: "We use what you send us in a brief to reply and to scope the work. Nothing else.",
+  statement: "We use what you send us to reply, to scope the work and to do it. Nothing else.",
   updated: "Last updated December 2026",
   shortTitle: "The short version.",
   short: [
     "No advertising cookies, analytics trackers or social pixels.",
     "We never sell, rent or broker your details.",
-    "What you send is used only to reply and to scope the work you asked about.",
+    "What you send is used only to reply, and to scope and do the work you asked about.",
     "Ask us any time to correct or delete it.",
   ],
   detailTitle: "In detail.",
   detail: [
-    { title: "What we collect", body: ["Only what you type into the brief form, or send us by email: your name, your email, the kind of work, how it works today and what has to work at the end.", "We don’t ask for payment details, government IDs or your location."] },
+    { title: "What we collect", body: ["Only what you type into the brief form, or send us by email, WhatsApp or Instagram. The form asks for your name, your email, the kind of work, how it works today and what has to work at the end.", "For a kankotri, you send us what goes on it: names, family, dates, times, the venue and any phone numbers you want printed. We use them only to make your kankotri.", "We don’t ask for payment details, government IDs or your location."] },
     { title: "How we use it", body: ["To reply, to scope and estimate the work, and to follow up on the conversation you started. We won’t add you to a newsletter without asking first."] },
-    { title: "How it reaches us", body: ["When you press Send, your browser sends the brief over HTTPS to Web3Forms, a form-delivery service, which emails it to us. Nothing goes through our own server.", "Briefs arrive in our Gmail inbox, so Google stores them for us. Emails you write to hello@awsavya.in arrive at NevTan, our email provider, which stores them for us."] },
+    { title: "How it reaches us", body: ["When you press Send, your browser sends the brief over HTTPS to Web3Forms, a form-delivery service, which emails it to us. Nothing goes through our own server.", "Briefs arrive in our Gmail inbox, so Google stores them for us. Emails you write to hello@awsavya.in arrive at NevTan, our email provider, which stores them for us.", "Our WhatsApp and Instagram links open those apps. What you send there goes through Meta, under its own privacy policy, and we see your number or your profile as anyone you message does. This site loads nothing from either."] },
     { title: "Cookies and storage", body: ["This site sets no cookies. Three things are kept in your browser, and none of them is sent to us: your Motion On/Off choice, your Light or Dark theme choice, and a brief you’ve started but not sent, so it’s still there if you visit another page first. The unsent brief is cleared when you send it or close the tab."] },
     { title: "Logs", body: ["Like most websites, our hosting provider keeps standard access logs (time, page, browser and IP address) for security and to stop abuse. When you send a brief, Web3Forms also receives your IP address, as any website you connect to does, and uses it to stop spam."] },
-    { title: "How long we keep it", body: ["Only as long as we need it to discuss your project, or while we work together. If a brief doesn’t turn into a project, we keep it only as long as it takes to reply."] },
+    { title: "How long we keep it", body: ["Only as long as we need it to discuss your project, or while we work together. If a brief doesn’t turn into a project, we keep it only as long as it takes to reply.", "We show a kankotri we made for you to other people only if you say yes, and only the parts you agree to."] },
     { title: "Your choices", body: ["You can ask for a copy of what we hold about you, ask us to correct it, ask us to delete it, or ask us to stop writing to you."] },
   ],
   askTitle: "Questions",
@@ -419,10 +516,11 @@ export const privacy = {
 
 // Brand-first titles (absolute: shown as written, without the " · AWSAVYA" suffix). Descriptions stay under 160 characters.
 export const pageMeta = {
-  work: { title: "AWSAVYA work: four built projects", absolute: true, description: "TripSplit, Build2Buzz, Har Apparels and QuicklyCart: a trip app, factory software, an AI drafting app and a commerce platform, built by AWSAVYA." },
+  work: { title: "AWSAVYA work: four built projects", absolute: true, description: "Har Apparels, TripSplit, Build2Buzz and QuicklyCart: factory software, a trip app, an AI drafting app and a commerce platform, built by AWSAVYA." },
   services: { title: "AWSAVYA services: apps, websites, software and AI", absolute: true, description: "AWSAVYA builds mobile apps, websites and web platforms, custom software, and applied AI and automation. Each one is backed by something we built." },
   about: { title: "About AWSAVYA: Vivek and Yash’s software studio", absolute: true, description: "AWSAVYA is Vivek and Yash’s two-person software studio. What the name means, how we work, and answers to common questions." },
   contact: { title: "Contact AWSAVYA: start a brief", absolute: true, description: "Tell AWSAVYA how it works today and what has to work at the end. Or write to hello@awsavya.in." },
+  kankotri: { title: "Video kankotri for weddings, from ₹1,999 — AWSAVYA", absolute: true, description: "Your wedding kankotri as a video, in Gujarati and English, set to music and ready to send on WhatsApp. Five designs, from ₹1,999. Order on WhatsApp." },
   keypost: { title: "Keypost: Instagram posts from a typed idea — AWSAVYA", absolute: true, description: "Keypost, set up by AWSAVYA: type one line, and it writes the words, makes the picture and posts it to your Instagram, now or at a time you pick." },
   privacy: { title: "Privacy", description: "What AWSAVYA collects when you send a brief, how it’s used and delivered, and how to have it corrected or deleted." },
 } as const;

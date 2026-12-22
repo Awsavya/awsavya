@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { breadcrumbList, pageMetadata } from "@/lib/meta";
 import { JsonLd } from "@/components/chrome/JsonLd";
 import { notFound } from "next/navigation";
@@ -35,7 +36,7 @@ function Run({ project }: { project: Project }) {
   }
 }
 
-/** Project detail (spec §4.3): Ink hero (the DELIVER landing), Paper tangle, Silver how it moves, then Paper try, stack and next. */
+/** Project detail (spec §4.3): Ink hero (the DELIVER landing), Paper tangle and real screens, Silver how it moves, then Paper try, stack and next. */
 export default async function ProjectDetail({ params }: Props) {
   const { slug } = await params;
   const p = projectBySlug(slug);
@@ -61,6 +62,12 @@ export default async function ProjectDetail({ params }: Props) {
                 <dd className="t-small">{f.v}</dd>
               </div>
             ))}
+            {p.repo ? (
+              <div className="work-facts__row">
+                <dt className="t-label fg-2">{work.facts.code}</dt>
+                <dd className="t-small"><a href={p.repo} target="_blank" rel="noopener" className="bar-link">{work.repoLink}</a></dd>
+              </div>
+            ) : null}
           </dl>
         </div>
       </Section>
@@ -71,6 +78,19 @@ export default async function ProjectDetail({ params }: Props) {
           <p className="t-body work-tangle__body">{p.tangle}</p>
         </div>
       </Section>
+
+      {p.real ? (
+        <Section ground="paper" className="work-real" labelledBy="real-title">
+          <h2 id="real-title" className="t-display">{work.realTitle}</h2>
+          <p className="t-body work-real__note">{p.real.note}</p>
+          {p.real.shots.map(s => (
+            <figure key={s.src} className="grid7 work-real__shot">
+              <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(max-width: 639px) 100vw, 66vw" className="work-real__img" />
+              <figcaption className="t-body work-real__cap">{s.caption}</figcaption>
+            </figure>
+          ))}
+        </Section>
+      ) : null}
 
       <Section ground="silver" className="work-moves" labelledBy="moves-title">
         <h2 id="moves-title" className="t-display work-moves__title">{work.statesTitle(p.endWord)}</h2>

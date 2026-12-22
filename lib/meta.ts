@@ -7,10 +7,11 @@ import { site } from "./site";
  * so is the image: a child page that sets openGraph no longer inherits app/opengraph-image.tsx on its own.
  * Leave `title` out on the home page so the layout's default (site.title) is used as is.
  * `absolute: true` uses the title as written (it already names AWSAVYA), instead of adding " · AWSAVYA".
+ * `image` is a page's own share picture (Kankotri); every other page shares the site's.
  */
-const image = { url: "/opengraph-image", width: 1200, height: 630, alt: site.title };
+const siteImage = { url: "/opengraph-image", width: 1200, height: 630, alt: site.title };
 
-export function pageMetadata({ title, description, path, absolute = false }: { title?: string; description: string; path: string; absolute?: boolean }): Metadata {
+export function pageMetadata({ title, description, path, absolute = false, image = siteImage }: { title?: string; description: string; path: string; absolute?: boolean; image?: { url: string; width: number; height: number; alt: string } }): Metadata {
   const shareTitle = !title ? site.title : absolute ? title : `${title} · ${site.name}`;
   return {
     ...(title ? { title: absolute ? { absolute: title } : title } : {}),

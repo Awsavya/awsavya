@@ -14,6 +14,7 @@ import "./styles/home.css";
 import "./styles/work.css";
 import "./styles/pages.css";
 import "./styles/keypost.css";
+import "./styles/kankotri.css";
 
 // Archivo sets every word; hierarchy comes from its width axis. Martian Mono is for live data only.
 const archivo = Archivo({ subsets: ["latin"], style: ["normal"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
 // The browser bar takes the page's ground in each theme (--paper / --ink); lib/theme.ts rewrites both for a stored pick.
 export const viewport: Viewport = {
   width: "device-width", initialScale: 1,
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#F5F4F8" }, { media: "(prefers-color-scheme: dark)", color: "#15131C" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#F5F5F5" }, { media: "(prefers-color-scheme: dark)", color: "#141414" }],
 };
 
 // Built only from lib/site.ts, so it never claims more than the pages do.
@@ -60,7 +61,7 @@ const organization = {
       itemOffered: { "@type": "Service", name: s.name, description: s.short, url: `${site.url}/services/${s.slug}` },
     })),
   },
-  contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: site.email, url: `${site.url}/contact` },
+  contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: site.email, telephone: `+${site.whatsapp.number}`, url: `${site.url}/contact` },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
