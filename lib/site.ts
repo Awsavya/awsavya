@@ -16,7 +16,7 @@ export const site = {
   // Fixed, as on the classic site: canonicals, sitemap and structured data always name the production address,
   // whatever environment the build runs in (previews included).
   url: "https://www.awsavya.in",
-  updated: "2026-12-22", // sitemap lastModified: the day this edition went live. Bump it when pages change.
+  updated: "2026-12-23", // sitemap lastModified: the day this edition went live. Bump it when pages change.
   title: "AWSAVYA — mobile apps, websites, custom software and applied AI",
   // The definitional sentence: kept under 160 characters so search results show it whole.
   description: "AWSAVYA is Vivek and Yash’s two-person studio in Ahmedabad. We design and build mobile apps, websites, custom software, and applied AI and automation.",
@@ -49,7 +49,7 @@ export const founders: readonly Founder[] = [
 export type ProjectState = { key: string; label: string; line: string };
 export type StackItem = { name: string; usedFor: string };
 /** A real screenshot in public/work, filled with sample data only: never a real person, factory or order. */
-export type Shot = { src: string; width: number; height: number; alt: string; caption: string };
+export type Shot = { src: string; width: number; height: number; alt: string; caption: string; phone?: { src: string; width: number; height: number } }; // phone: shown below 640px
 export type Project = {
   slug: ProjectSlug; name: string; label: "Built project"; platform: string; frame: "android" | "browser";
   // Set only where the owners have confirmed the build is in real use (Har Apparels: in use at the plant, confirmed
@@ -57,6 +57,7 @@ export type Project = {
   inUse: "In use" | null;
   lineupGround: Ground; endWord: string; oneLine: string; caption: string; question: string; tangle: string;
   states: readonly ProjectState[]; stack: readonly StackItem[]; services: readonly ServiceSlug[];
+  offer?: { label: string; href: string }; // the page for people who want something like this build
   repo?: string; // public code, linked only once the owners have read it through and agreed to show it
   real?: { note: string; shots: readonly Shot[] };
 };
@@ -77,18 +78,19 @@ export const projects: readonly Project[] = [
       { key: "payments", label: "Payments", line: "Wages follow from the work entries, with payments, receipts and reports as PDF or Excel." },
     ],
     stack: [
-      { name: "Flutter (Dart)", usedFor: "The Android app." },
-      { name: "Django and HTMX", usedFor: "The website, and the server behind the app." },
+      { name: "Flutter (Dart)", usedFor: "The Android app and the website’s screens." },
+      { name: "Django and HTMX", usedFor: "The server behind both, and the website’s first version." },
       { name: "Django REST Framework, JWT", usedFor: "The API the app signs in to and works through." },
       { name: "SQLite", usedFor: "The factory’s records." },
       { name: "PDF and Excel export", usedFor: "Reports, ledgers and payment receipts." },
     ],
     services: ["mobile-apps", "websites-and-web-platforms", "custom-software"],
+    offer: { label: "Want garment factory software like this?", href: "/garment-factory-software" },
     real: {
       note: "Screenshots of the website itself, filled with sample data. The factory’s own records aren’t shown.",
       shots: [
-        { src: "/work/har-lot.webp", width: 1600, height: 1000, caption: "One lot: the pieces ordered, the stitching cost per piece and what was cut in each size.", alt: "Har Apparels’ page for a sample lot: total pieces, stitching cost, cost per piece, and a bar chart of the pieces cut in each size." },
-        { src: "/work/har-worker.webp", width: 1600, height: 1000, caption: "One worker’s ledger: what they’ve earned, what they’ve been paid and what’s still due.", alt: "Har Apparels’ ledger for a sample worker: total earned, paid and pending, above a dated list of work entries and payments." },
+        { src: "/work/har-production.webp", width: 1600, height: 1000, phone: { src: "/work/har-production-phone.webp", width: 960, height: 956 }, caption: "The production board: each lot, each stitching operation, who did it, the pieces and the rate.", alt: "Har Apparels’ production board with sample lots: a column for each stitching operation, and in each cell the colour, the karigar, the pieces made and the rate per piece." },
+        { src: "/work/har-ledger.webp", width: 1600, height: 1000, phone: { src: "/work/har-ledger-phone.webp", width: 960, height: 1476 }, caption: "One worker’s ledger: what they’ve earned, what they’ve been paid and what’s still due.", alt: "Har Apparels’ ledger for a sample worker: opening balance, earned, paid and ending balance, above the worker’s dated entries." },
       ],
     },
   },
@@ -233,6 +235,7 @@ export const services: readonly Service[] = [
       { name: "PDF and Excel export", usedFor: "Reports, ledgers and payment receipts", where: "Har Apparels" },
     ],
     also: ["Operations dashboards", "Client portals", "Internal tools", "API integrations"],
+    more: { label: "Garment factory software, from rolls to wages", href: "/garment-factory-software" },
     formChip: "Custom software",
     searchTitle: "Custom Software Development in Ahmedabad | AWSAVYA", searchLine: "Custom software development in Ahmedabad",
     metaDescription: "AWSAVYA builds custom software in Ahmedabad, shaped around how one operation actually runs. Backed by Har Apparels and QuicklyCart.",
@@ -391,6 +394,52 @@ export const kankotri = {
 } as const;
 export type KankotriDesign = (typeof kankotri.designs)[number];
 
+// Garment factory software (/garment-factory-software): custom software for a garment factory, with Har Apparels as the
+// proof. Every fact about Har Apparels comes from its code (vyom027/Har-ERP-Backend, checked December 2026). It is one
+// built project in use at one plant: never a client, and never a finished product with a price. It has no GST billing
+// and no Tally link, so the page says so. The two pictures are its real screens, filled with sample data.
+export const garment = {
+  name: "Garment factory software", h1Lines: ["Garment factory", "software"],
+  label: "For denim and garment factories",
+  statement: "From the roll that arrives to the wage you pay.",
+  lede: "We build software around the way your factory runs. We’ve done it once already: Har Apparels, our own build, is in use at a denim manufacturing plant.",
+  ask: "WhatsApp us", seeLink: "See what it tracks",
+  message: "Hello AWSAVYA, I’d like software for my garment factory.",
+  boardCaption: "A real screen from Har Apparels, with sample data: each lot, each operation, who did it, the pieces and the rate.",
+  // The way in from Home (under What we take on) and Services (under the four rows).
+  bandKey: "For factories",
+  bandLine: "Fabric rolls, cutting job cards, lots and karigar wages in one place, built around how your factory runs.",
+  tracksTitle: "What it keeps track of.",
+  tracksNote: "This is what Har Apparels does today. Yours would follow your own steps.",
+  tracks: [
+    { title: "Fabric, roll by roll.", body: "Each roll is logged from its challan, in metres. When it’s cut, the metres used come off, so you can see what’s left on every roll." },
+    { title: "Cutting job cards.", body: "Rolls, layers and size ratio go in. Pieces per size and metres per piece come out, with damage and wastage taken off. You can print the card." },
+    { title: "Lots that match the cut.", body: "Each lot is checked against its job card. If the pieces are short or over, it says by how many." },
+    { title: "Piece-rate work.", body: "Each karigar’s work goes in by lot and operation: pieces made and the rate per piece." },
+    { title: "Stitching cost.", body: "Every operation adds up on the lot, so you see the total and the cost per piece." },
+    { title: "Reports to keep.", body: "Production, wages and lot costs download as Excel. Ledgers and payment receipts are PDFs." },
+  ],
+  wagesTitle: "What do we owe this karigar?",
+  wages: "Pieces times rate, minus what you’ve already paid. The ledger shows both, day by day, and can be sent on WhatsApp or saved as a PDF.",
+  wagesOwn: "Each karigar can sign in with a mobile number and PIN to see their own work and payments. In the app, their screens can be switched to Gujarati or Hindi.",
+  wagesCaption: "A real screen from Har Apparels, with sample data: one worker’s earnings, payments and balance.",
+  startTitle: "How we’d start.",
+  start: [
+    { title: "Show us the register.", body: "Send a photo of the register, job card or Excel sheet you use today. WhatsApp is fine." },
+    { title: "Agree the steps.", body: "We write down what your factory needs recorded, who enters it and who reads it. Then we quote." },
+    { title: "Try it as we build.", body: "The work comes in milestones. Each one ends with working software you can open and try." },
+  ],
+  faqTitle: "Questions about factory software.",
+  faq: [
+    { q: "Is this ready-made software?", a: "No. We build it around one factory at a time. We’ve already built the fabric, cutting, piece-rate and payment steps once, in Har Apparels, so we know the work." },
+    { q: "What does it cost?", a: "It depends on the steps you want recorded and who will use it. Show us how it runs today and we’ll quote before we start." },
+    { q: "Does it do GST bills or work with Tally?", a: "Har Apparels doesn’t. It keeps the factory floor’s records, not the accounts. If you need either one, tell us at the start so it’s part of the quote." },
+    { q: "Does it work on a phone?", a: "Yes. Har Apparels is an Android app and a website, and both show the same records." },
+    { q: "We don’t make jeans. Can you still help?", a: "Yes, if your work runs from fabric to cutting to stitching by the piece. Where your steps are different, the software follows yours." },
+    { q: "Where are you?", a: "In Ahmedabad, Gujarat. Wherever your factory is, you can send a brief or message us on WhatsApp. You talk to the two people who build it." },
+  ],
+} as const;
+
 export const servicesPage = {
   h1Lines: ["What we", "take on."],
   statement: "Four kinds of work. Each one is backed by something we built.",
@@ -532,6 +581,7 @@ export const pageMeta = {
   about: { title: "About AWSAVYA: Vivek and Yash’s software studio", absolute: true, description: "AWSAVYA is Vivek and Yash’s two-person software studio in Ahmedabad. What the name means, how we work, and answers to common questions." },
   contact: { title: "Contact AWSAVYA: start a brief", absolute: true, description: "AWSAVYA is a software studio in Ahmedabad. Tell us how it works today and what has to work at the end, or write to hello@awsavya.in." },
   kankotri: { title: "Gujarati Kankotri Video Maker, from ₹1,999 | AWSAVYA", absolute: true, description: "Your wedding kankotri as a video, made in Ahmedabad, in Gujarati and English, set to music. Five designs, from ₹1,999. Order on WhatsApp." },
+  garment: { title: "Garment Factory Software: Cutting to Karigar Wages | AWSAVYA", absolute: true, description: "Custom software for garment and denim factories: fabric rolls, cutting job cards, lots and karigar piece-rate wages in one place. By AWSAVYA, Ahmedabad." },
   keypost: { title: "Keypost: Instagram posts from a typed idea — AWSAVYA", absolute: true, description: "Keypost, set up by AWSAVYA: type one line, and it writes the words, makes the picture and posts it to your Instagram, now or at a time you pick." },
   privacy: { title: "Privacy", description: "What AWSAVYA collects when you send a brief, how it’s used and delivered, and how to have it corrected or deleted." },
 } as const;

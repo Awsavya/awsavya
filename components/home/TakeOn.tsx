@@ -2,12 +2,12 @@ import { Fragment } from "react";
 import { DeliverLink } from "@/components/chrome/DeliverLink";
 import { Section } from "@/components/chrome/Section";
 import { OfferBand } from "@/components/chrome/OfferBand";
-import { home, kankotri, keypost, projectBySlug, services, servicesPage } from "@/lib/site";
+import { garment, home, kankotri, keypost, projectBySlug, services, servicesPage } from "@/lib/site";
 
 /**
  * Home, straight after the hero: four full-width rows on Ink, one per service, each a single link. The name
  * WIDENs and draws its bar on hover, focus or press; nothing animates on entry. Proof is plain text inside the
- * row (no nested links), and the builds follow as that proof. Kankotri and Keypost, the two things we make to order, close the section.
+ * row (no nested links), and the builds follow as that proof. Kankotri, garment software and Keypost, the pages for one kind of customer each, close the section.
  */
 export default function TakeOn() {
   return (
@@ -46,6 +46,7 @@ export default function TakeOn() {
         <DeliverLink href="/services" className="bar-link t-label home-take__all">{home.takeOnMore}</DeliverLink>
       </div>
       <OfferBand label={kankotri.bandKey} name={kankotri.name} href="/kankotri" line={kankotri.bandLine} />
+      <OfferBand label={garment.bandKey} name={garment.name} href="/garment-factory-software" line={garment.bandLine} />
       <OfferBand label={keypost.bandKey} name={keypost.name} href="/instagram" line={keypost.bandLine} />
     </Section>
   );

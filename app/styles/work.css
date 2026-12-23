@@ -486,7 +486,8 @@ html[data-theme="dark"] .work-device{ border: 1px solid var(--ink-alloy); }
 .work-real{ border-top: 1px solid var(--hair); } /* Paper after Paper, as .work-built */
 .work-real__note{ margin-top: var(--s-4); max-width: 52ch; }
 .work-real__shot{ margin-top: var(--s-6); row-gap: var(--s-3); align-items: start; }
-.work-real__img{ grid-row: 1; grid-column: a4 / end; width: 100%; height: auto; border: 1px solid var(--line); }
+.work-real__pic{ grid-row: 1; grid-column: a4 / end; }
+.work-real__img{ width: 100%; height: auto; border: 1px solid var(--line); }
 .work-real__cap{ grid-row: 1; grid-column: a1 / a4; max-width: 30ch; padding-right: var(--gutter); }
 
 .work-moves__title{ margin-bottom: var(--s-6); }
@@ -654,7 +655,7 @@ html[data-theme="dark"] .work-meter{ background: var(--hair); }
   .work-built__name, .work-built__use, .work-poster__more{ grid-column: a1 / end; }
   .work-intro__title, .work-intro__lead{ grid-row: auto; padding-right: 0; }
   .work-facts{ grid-template-columns: minmax(0, 1fr); }
-  .work-real__img, .work-real__cap{ grid-column: a1 / end; }
+  .work-real__pic, .work-real__cap{ grid-column: a1 / end; }
   .work-real__cap{ grid-row: 2; max-width: none; padding-right: 0; }
 
   /* posters: name, rail strip, device (fills what is left), captions */

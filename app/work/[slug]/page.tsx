@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { breadcrumbList, pageMetadata } from "@/lib/meta";
 import { JsonLd } from "@/components/chrome/JsonLd";
 import { notFound } from "next/navigation";
@@ -9,6 +8,7 @@ import { FitText } from "@/components/chrome/FitText";
 import { Page } from "@/components/chrome/Page";
 import { Section } from "@/components/chrome/Section";
 import { ProjectDevice } from "@/components/work/ProjectDevice";
+import { ShotPicture } from "@/components/work/ShotPicture";
 import { StateSteps } from "@/components/work/StateSteps";
 import { Build2BuzzRun } from "@/components/work/runs/Build2BuzzRun";
 import { HarApparelsRun } from "@/components/work/runs/HarApparelsRun";
@@ -76,6 +76,7 @@ export default async function ProjectDetail({ params }: Props) {
         <div className="grid7 work-tangle__grid">
           <h2 id="tangle-title" className="t-display work-tangle__q">{p.question}</h2>
           <p className="t-body work-tangle__body">{p.tangle}</p>
+          {p.offer ? <p className="work-tangle__body"><DeliverLink href={p.offer.href} className="bar-link t-label">{p.offer.label}</DeliverLink></p> : null}
         </div>
       </Section>
 
@@ -85,7 +86,7 @@ export default async function ProjectDetail({ params }: Props) {
           <p className="t-body work-real__note">{p.real.note}</p>
           {p.real.shots.map(s => (
             <figure key={s.src} className="grid7 work-real__shot">
-              <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(max-width: 639px) 100vw, 66vw" className="work-real__img" />
+              <div className="work-real__pic"><ShotPicture shot={s} sizes="(max-width: 639px) 100vw, 66vw" className="work-real__img" /></div>
               <figcaption className="t-body work-real__cap">{s.caption}</figcaption>
             </figure>
           ))}

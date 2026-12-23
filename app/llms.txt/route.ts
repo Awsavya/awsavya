@@ -1,4 +1,4 @@
-import { about, kankotri, keypost, pageMeta, projects, services, site } from "@/lib/site";
+import { about, garment, kankotri, keypost, pageMeta, projects, services, site } from "@/lib/site";
 
 // /llms.txt (llmstxt.org): a plain summary for AI tools, built from lib/site.ts so it never drifts from the pages.
 // Google says it does not use this file; other tools may. It repeats only what the pages say.
@@ -33,6 +33,7 @@ export function GET() {
     "## Made to order",
     "",
     `- [${kankotri.name}](${site.url}/kankotri): ${pageMeta.kankotri.description}`,
+    `- [${garment.name}](${site.url}/garment-factory-software): ${pageMeta.garment.description}`,
     `- [${keypost.name}](${site.url}/instagram): ${pageMeta.keypost.description}`,
     "",
     "## Contact",

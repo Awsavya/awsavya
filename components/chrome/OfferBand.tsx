@@ -1,7 +1,7 @@
 import { DeliverLink } from "./DeliverLink";
 
 /**
- * The way in to a page of its own (Kankotri, Keypost): one ruled row, the label on the left and the name as a link.
+ * The way in to a page of its own (Kankotri, garment software, Keypost): one ruled row, the label on the left and the name as a link.
  * Sits inside the section it follows (Home's What we take on on Ink, the Services rows on Silver), so it takes that
  * ground's colours.
  */

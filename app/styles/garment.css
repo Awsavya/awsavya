@@ -1,0 +1,18 @@
+/* GARMENT unit styles (/garment-factory-software). Classes start with gf-. Shared classes and tokens come from chrome.css,
+   pages.css and globals.css: composed here, never redefined. */
+
+.gf-hero{ padding-block: var(--s-6) var(--s-7); }
+.gf-hero__grid, .gf-wages{ row-gap: var(--s-6); align-items: start; }
+
+/* ================================================================== the words, beside one real screen */
+.gf-words{ grid-column: a1 / a4; display: grid; row-gap: var(--s-4); padding-right: var(--gutter); }
+.gf-act{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); }
+.gf-shot{ grid-column: a4 / end; margin: 0; display: grid; row-gap: var(--s-3); }
+.gf-shot__img{ width: 100%; height: auto; border: 1px solid var(--line); }
+@media (max-width: 1023px){ .gf-words, .gf-shot{ grid-column: a1 / end; padding-right: 0; } }
+
+@media (max-width: 639px){
+  .gf-hero{ padding-block: var(--s-5) var(--s-7); }
+  .gf-hero__grid, .gf-wages{ row-gap: var(--s-5); }
+  .gf-act{ flex-direction: column; align-items: flex-start; }
+}
